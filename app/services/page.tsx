@@ -49,7 +49,7 @@ export default function ServicesPage() {
       <section className="bg-charcoal">
         <div className="mx-auto max-w-7xl px-6 py-20 lg:px-10">
           <p className="eyebrow text-ivory/72">{t.hero.eyebrow}</p>
-          <h1 className="text-ivory mt-6 max-w-3xl text-5xl font-light leading-[1.05] tracking-tight sm:text-6xl">
+          <h1 className="text-ivory mt-6 max-w-3xl text-5xl font-bold leading-[1.05] tracking-tight sm:text-6xl">
             {t.hero.title}
           </h1>
           <p className="mt-8 max-w-2xl text-lg leading-relaxed text-ivory/85">
@@ -71,7 +71,7 @@ export default function ServicesPage() {
               >
                 <div className="grid gap-8 px-8 py-12 lg:grid-cols-12 lg:px-12 lg:py-14">
                   <div className="lg:col-span-8">
-                    <h2 className="text-ivory text-3xl font-light leading-tight tracking-tight sm:text-4xl">
+                    <h2 className="text-ivory text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
                       {remodeling.shortName}.{" "}
                       <span className="font-medium text-gold">
                         {t.remodeling.accent}
@@ -107,7 +107,7 @@ export default function ServicesPage() {
               >
                 <div className="grid gap-8 px-8 py-12 lg:grid-cols-12 lg:px-12 lg:py-14">
                   <div className="lg:col-span-8">
-                    <h2 className="text-ivory text-3xl font-light leading-tight tracking-tight sm:text-4xl">
+                    <h2 className="text-ivory text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
                       {mold.shortName}.{" "}
                       <span className="font-medium text-gold">
                         {t.mold.accent}
@@ -150,7 +150,7 @@ export default function ServicesPage() {
             <div className="grid gap-10 lg:grid-cols-12">
               <div className="lg:col-span-5">
                 <p className="eyebrow text-ivory/72">{t.serviceArea.eyebrow}</p>
-                <h2 className="text-ivory mt-4 text-3xl font-light leading-tight tracking-tight sm:text-4xl">
+                <h2 className="text-ivory mt-4 text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
                   {t.serviceArea.title}
                 </h2>
                 <p className="mt-5 max-w-md text-base leading-relaxed text-ivory/85">

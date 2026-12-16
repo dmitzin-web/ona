@@ -44,8 +44,8 @@
   /* Mid-tone. `warm-gray` itself is legible either way and does not
      move; the soft/deep pair swaps, since "soft" meant "closer to the
      ground" and the ground has changed ends. */
-  --color-warm-gray: #5b6c6d; /* secondary copy — 5.5:1 on white */
-  --color-warm-gray-soft: #46595a;
+  --color-warm-gray: #5a6b82; /* secondary copy — 5.5:1 on white */
+  --color-warm-gray-soft: #44566f;
   --color-warm-gray-deep: var(--ona-surface-muted, #c9d8d6); /* muted type ON deep teal */
 
   /* Hairlines swap: `line` sits on the ground, `line-light` sits on
@@ -75,7 +75,7 @@
      White type on `coral` measures 4.75:1. */
   --color-coral: var(--ona-action, #d23c29);
   --color-coral-deep: var(--ona-action-deep, #b33221); /* hover */
-  --color-coral-bright: #f0523d; /* live/emergency indicator only */
+  --color-coral-bright: #ff6a13; /* live/emergency indicator only */
 
   /* Accent. Gold is gone. The name stays because it is used in 91 places and
      renaming it would touch every file for no visual gain — read it
@@ -99,7 +99,7 @@
   --color-day-line-soft: var(--ona-line-soft, #eaf1f0);
   --color-day-ink: var(--ona-ink, #172124);
   --color-day-ink-2: var(--ona-ink-soft, #35484a);
-  --color-day-ink-3: #5b6c6d;
+  --color-day-ink-3: #5a6b82;
   /* The wildfire accent is the brand's coral. `flare-deep` is the
      darker step for small type, where `flare` itself would fail. */
   --color-flare: var(--ona-action, #d23c29);
@@ -189,10 +189,12 @@ a {
    Satoshi. Tracking drops from .22em to .16em because mono is already
    wider per glyph. */
 .eyebrow {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.16em;
+  /* Was the mono "field documentation" label. Set in Satoshi bold since
+     the navy & orange redesign (Dec 2026): monospace small caps read as
+     an engineering office, not a restoration company. */
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 

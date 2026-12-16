@@ -98,7 +98,7 @@ export default async function AreaPage(
             <p className="eyebrow text-warm-gray-soft">
               {t.hero.eyebrow}
             </p>
-            <h1 className="text-ivory mt-8 max-w-4xl text-5xl font-light leading-[1.05] tracking-tight sm:text-6xl">
+            <h1 className="text-ivory mt-8 max-w-4xl text-5xl font-bold leading-[1.05] tracking-tight sm:text-6xl">
               {t.hero.titleLead}
               <span className="block text-ivory/72">{t.hero.titleRest}</span>
             </h1>
@@ -128,7 +128,7 @@ export default async function AreaPage(
           <div className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-4">
               <p className="eyebrow text-ivory/72">{t.local.eyebrow}</p>
-              <h2 className="text-ivory mt-6 text-4xl font-light leading-tight tracking-tight sm:text-5xl">
+              <h2 className="text-ivory mt-6 text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
                 {t.local.title}
               </h2>
             </div>
@@ -164,7 +164,7 @@ export default async function AreaPage(
           <div className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <p className="eyebrow text-ivory/72">{t.coverage.eyebrow}</p>
-              <h2 className="text-ivory mt-6 text-3xl font-light leading-tight tracking-tight sm:text-4xl">
+              <h2 className="text-ivory mt-6 text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
                 {t.coverage.title}
               </h2>
               <ul className="mt-8 space-y-2 text-base text-ivory/90">
@@ -177,7 +177,7 @@ export default async function AreaPage(
             </div>
             <div className="lg:col-span-7">
               <p className="eyebrow text-ivory/72">{t.coverage.zipsEyebrow}</p>
-              <h2 className="text-ivory mt-6 text-3xl font-light leading-tight tracking-tight sm:text-4xl">
+              <h2 className="text-ivory mt-6 text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
                 {t.coverage.zipsTitle}
               </h2>
               <ul className="mt-8 grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-5">
@@ -202,7 +202,7 @@ export default async function AreaPage(
       <section className="bg-charcoal">
         <div className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
           <p className="eyebrow text-ivory/72">{t.services.eyebrow}</p>
-          <h2 className="text-ivory mt-6 text-4xl font-light leading-tight tracking-tight sm:text-5xl">
+          <h2 className="text-ivory mt-6 text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
             {t.services.title}
           </h2>
           <div className="mt-14 grid gap-px overflow-hidden border border-ivory/10 bg-charcoal/10 sm:grid-cols-2 lg:grid-cols-5">

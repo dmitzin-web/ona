@@ -4,147 +4,359 @@
     "description": "Remodeling, mold remediation, and restoration in Vancouver, WA — without the chaos. Every project comes with a live page: photos, daily updates, and what's next. One team from emergency cleanup to final paint."
   },
   "hero": {
-    "title": "A person answers.",
-    "sub": "Water, fire & mold restoration · Vancouver WA & Portland · 24/7",
-    "my": "My",
-    "is": "is",
-    "places": [
-      "kitchen",
-      "basement",
-      "ceiling",
-      "bathroom",
-      "living room",
-      "office"
+    "pill": "Crews on call 24/7 · Vancouver & Portland",
+    "title": "Water, fire or mold?",
+    "titleAccent": "We're on it.",
+    "sub": "24/7 emergency restoration and the rebuild after — homes and businesses in Vancouver, WA and the Portland metro.",
+    "ticks": [
+      "A person answers, day or night",
+      "60-minute on-site target",
+      "We bill your insurance direct",
+      "IICRC-certified technicians",
+      "Dry-out to rebuild, one crew",
+      "WA Reg. ONARER*748K8"
     ],
-    "states": [
+    "call": "Call",
+    "text": "Text a photo",
+    "smsBody": "Hi Ona — here's a photo of the damage:"
+  },
+  "request": {
+    "title": "Tell us what happened",
+    "text": "Pick one, add your city, and send it as a text. A person reads it and calls you back.",
+    "what": "What happened",
+    "kinds": [
       {
-        "word": "flooded",
-        "result": "dry, documented, rebuilt."
+        "id": "water",
+        "label": "Water",
+        "message": "water damage"
       },
       {
-        "word": "leaking",
-        "result": "found, dried, fixed."
+        "id": "fire",
+        "label": "Fire",
+        "message": "fire or smoke damage"
       },
       {
-        "word": "burnt",
-        "result": "cleaned, deodorized, rebuilt."
+        "id": "mold",
+        "label": "Mold",
+        "message": "mold"
       },
       {
-        "word": "smoky",
-        "result": "smoke out, cleaned, deodorized."
+        "id": "storm",
+        "label": "Storm",
+        "message": "storm damage"
       },
       {
-        "word": "moldy",
-        "result": "contained, removed, rebuilt."
+        "id": "sewage",
+        "label": "Sewage",
+        "message": "a sewage backup"
       },
       {
-        "word": "outdated",
-        "result": "designed, built, finished."
+        "id": "rebuild",
+        "label": "Rebuild",
+        "message": "a rebuild or remodel"
       }
     ],
-    "pickPlace": "Change the room",
-    "pickState": "Change what happened",
-    "resultLead": "We make it",
-    "call": "Call",
-    "callShort": "Call 24/7",
-    "text": "Text us a photo",
-    "textSub": "same number",
-    "save": "We text you back from this same number — save it.",
-    "smsLead": "Hi Ona —",
-    "smsTail": "Photos attached. Address:",
-    "reg": "WA Reg. ONARER*748K8",
-    "iicrc": "IICRC-certified technicians",
-    "when": {
-      "title": "When you call",
-      "steps": [
-        {
-          "title": "A person picks up.",
-          "text": "Day or night — not a menu."
-        },
-        {
-          "title": "We tell you what to do first.",
-          "text": "Water, power, photos."
-        },
-        {
-          "title": "A crew heads out.",
-          "text": "Our on-site target is 60 minutes."
-        },
-        {
-          "title": "Everything is documented.",
-          "text": "Photos, moisture readings and a scope your adjuster can use."
-        }
-      ]
-    },
-    "next": "What to do while you wait"
+    "city": "City or ZIP",
+    "send": "Text it to us",
+    "email": "or email",
+    "smsLead": "Hi Ona — we have",
+    "smsIn": "in",
+    "smsTail": "Please call me back. Photos:",
+    "emailSubject": "Request from onarestore.com"
   },
-  "next": {
-    "title": "The next 5 minutes.",
+  "facts": [
+    {
+      "value": "24/7/365",
+      "label": "Live answer — no menu, no voicemail"
+    },
+    {
+      "value": "60 min",
+      "label": "On-site target, Portland metro"
+    },
+    {
+      "value": "IICRC",
+      "label": "S500 water · S520 mold · S700 fire standards"
+    },
+    {
+      "value": "Direct billing",
+      "label": "We work with your insurer on covered repairs"
+    }
+  ],
+  "services": {
+    "kicker": "What we do",
+    "title": "Restoration & rebuild",
+    "text": "We stop the damage, dry and clean the structure, and rebuild it — the same crew on one claim.",
+    "items": [
+      {
+        "slug": "water-damage",
+        "tag": "24/7 emergency",
+        "title": "Water damage",
+        "text": "Water spreads into drywall and subfloor within hours. We extract it and dry the structure.",
+        "list": [
+          "Burst & frozen pipes",
+          "Flooded basements & crawlspaces",
+          "Appliance & water-heater leaks",
+          "Sewage backups"
+        ]
+      },
+      {
+        "slug": "fire-damage",
+        "tag": "24/7 emergency",
+        "title": "Fire & smoke",
+        "text": "After the fire department leaves, the damage keeps spreading. We secure the house and stop it.",
+        "list": [
+          "Board-up & roof tarping",
+          "Soot & smoke cleaning",
+          "Odor removal",
+          "Water from firefighting"
+        ]
+      },
+      {
+        "slug": "mold-removal",
+        "tag": "Inspection",
+        "title": "Mold",
+        "text": "Pacific Northwest humidity plus a moisture source means mold. We remove it and the cause.",
+        "list": [
+          "Containment & HEPA filtration",
+          "Removal per IICRC S520",
+          "Find & fix the moisture",
+          "Attics, crawlspaces, bathrooms"
+        ]
+      },
+      {
+        "slug": "storm-damage",
+        "tag": "24/7 emergency",
+        "title": "Storm damage",
+        "text": "Wind, ice, a fallen tree or an atmospheric river — we stabilize, dry and rebuild.",
+        "list": [
+          "Tree & limb impact",
+          "Roof tarping",
+          "Broken windows & siding",
+          "Interior water after storms"
+        ]
+      },
+      {
+        "slug": "remodeling",
+        "tag": "Rebuild & remodel",
+        "title": "Rebuild & remodel",
+        "text": "Once it's dry, the same crew puts it back — and builds kitchens and baths when nothing is damaged.",
+        "list": [
+          "Drywall, floors & paint",
+          "Cabinets & counters",
+          "Kitchens & bathrooms",
+          "Upgrades during a claim"
+        ]
+      }
+    ],
+    "more": "Learn more"
+  },
+  "now": {
+    "kicker": "Emergency right now?",
+    "title": "Do this while we drive",
+    "groups": [
+      {
+        "slug": "water-damage",
+        "title": "Water",
+        "steps": [
+          {
+            "strong": "Shut off the main valve.",
+            "text": "Garage, basement, crawlspace or by the water heater."
+          },
+          {
+            "strong": "Power off at the breaker",
+            "text": "if water is near outlets — only if you can reach it dry."
+          },
+          {
+            "strong": "Photos before you move anything.",
+            "text": "Wide, then close."
+          }
+        ],
+        "warn": "Sagging ceiling? Stay out from under it."
+      },
+      {
+        "slug": "fire-damage",
+        "title": "Fire & smoke",
+        "steps": [
+          {
+            "strong": "Wait for the fire department's OK",
+            "text": "before going back in."
+          },
+          {
+            "strong": "Don't wipe soot.",
+            "text": "It smears and sets into surfaces."
+          },
+          {
+            "strong": "Don't run the HVAC.",
+            "text": "It spreads soot through the house."
+          }
+        ],
+        "warn": "Smell burning or hear sparking? Get out and call 911."
+      },
+      {
+        "slug": "mold-removal",
+        "title": "Mold",
+        "steps": [
+          {
+            "strong": "Don't scrub or spray it.",
+            "text": "Disturbing it releases spores."
+          },
+          {
+            "strong": "Close the room",
+            "text": "and keep fans off."
+          },
+          {
+            "strong": "Look for the water",
+            "text": "— a leak, a damp crawlspace, a bathroom with no fan."
+          }
+        ],
+        "warn": "Trouble breathing indoors? Leave the house and see a doctor."
+      }
+    ],
+    "callNote": "A person answers and tells you what to do next."
+  },
+  "process": {
+    "kicker": "How a job goes",
+    "title": "From the call to the keys back",
     "steps": [
       {
-        "title": "Shut off the water.",
-        "text": "Main valve: garage, basement, crawlspace or by the water heater. Clockwise until it stops."
+        "title": "Call & dispatch",
+        "text": "Live answer 24/7. The closest crew heads out.",
+        "when": "Minute 0"
       },
       {
-        "title": "Wet near the panel? Don’t touch it.",
-        "text": "Stay out of that room. Sparks or a burning smell — leave and call 911."
+        "title": "Inspect & document",
+        "text": "Thermal imaging, moisture readings, photos of everything.",
+        "when": "On arrival"
       },
       {
-        "title": "Film everything.",
-        "text": "Wide first, then close. Before you move anything. It helps your claim."
+        "title": "Stop the damage",
+        "text": "Extract water, board up, tarp, contain mold.",
+        "when": "Day 1"
+      },
+      {
+        "title": "Dry & clean",
+        "text": "Equipment runs until readings hit dry standard — logged daily.",
+        "when": "Usually 3–5 days"
+      },
+      {
+        "title": "Rebuild",
+        "text": "The same crew puts it back. Final walkthrough with you.",
+        "when": "Scope set with your insurer"
       }
-    ],
-    "target": "Our on-site target: 60 minutes."
+    ]
   },
-  "estimate": {
-    "kicker": "The insurer’s estimate",
-    "title": "Got the estimate? Send it before you sign anything.",
-    "intro": "Adjusters write estimates in Xactimate. So do we. We walk the house, write our own scope line by line, and send it to your adjuster with photos and readings.",
-    "points": [
+  "insurance": {
+    "kicker": "Insurance claims",
+    "title": "We handle the insurance company",
+    "text": "Adjusters write estimates in Xactimate. So do we. We document the loss their way from the first hour, talk to your adjuster, and bill them directly.",
+    "steps": [
       {
-        "title": "Same language as your adjuster",
-        "text": "Our scope lines up with theirs item by item, so differences are easy to see — and to discuss."
+        "title": "You call us — and your insurer",
+        "text": "Your claim number is all we need. Don't have one yet? We'll tell you what to say."
       },
       {
-        "title": "What often needs a second look",
-        "text": "Flooring that has to match room to room, code-required items once walls are open, cabinets and counters that can’t be patched."
+        "title": "We document everything",
+        "text": "Photos, moisture maps, readings every day, a line-by-line Xactimate scope."
       },
       {
-        "title": "You’re not the go-between",
-        "text": "Scope, photos and readings go straight to your adjuster as the job runs. You see all of it; you don’t carry it."
+        "title": "We work with your adjuster",
+        "text": "Walk-throughs, supplements, missing line items — we handle it."
+      },
+      {
+        "title": "We bill your insurer",
+        "text": "For covered repairs. Your deductible is set by your policy."
       }
     ],
-    "textIt": "Text photos of the estimate",
-    "emailIt": "Email the PDF",
-    "smsBody": "Hi Ona — here is my insurance estimate. Address:",
-    "emailSubject": "Insurance estimate",
-    "fine": "We’re a contractor, not a public adjuster: we document the damage and estimate the work. Your claim stays between you and your insurer."
+    "box": "We work with your insurance company on covered repairs.",
+    "boxText": "What's covered depends on your policy — we help you and your adjuster sort it out, line by line.",
+    "docs": [
+      "Photos",
+      "Moisture logs",
+      "Thermal images",
+      "Xactimate scope",
+      "Daily reports"
+    ],
+    "send": "Text us your estimate",
+    "sendNote": "Already have one from the insurer? Send it before you sign anything.",
+    "smsBody": "Hi Ona — here's my insurance estimate:"
+  },
+  "kit": {
+    "kicker": "On our trucks",
+    "title": "We start the moment we arrive",
+    "items": [
+      {
+        "title": "Extractors",
+        "text": "Truck-mount & portable"
+      },
+      {
+        "title": "Air movers",
+        "text": "Dry walls & floors"
+      },
+      {
+        "title": "Dehumidifiers",
+        "text": "Commercial LGR"
+      },
+      {
+        "title": "Thermal camera",
+        "text": "Water behind walls"
+      },
+      {
+        "title": "Moisture meters",
+        "text": "Readings logged daily"
+      },
+      {
+        "title": "HEPA scrubbers",
+        "text": "Mold, soot, dust"
+      }
+    ]
   },
   "work": {
     "kicker": "Our work",
-    "title": "Rooms we finished.",
+    "title": "Rooms we built",
     "text": "Kitchens, baths and the rebuild after a claim — photographed when we handed them back.",
-    "remodel": "Planning a remodel? See remodeling"
+    "remodel": "See remodeling"
   },
-  "cost": {
-    "kicker": "What it costs you",
-    "title": "If it’s an insurance claim:",
-    "deductible": "Your deductible",
-    "example": "Example",
-    "covered": "The covered repair",
-    "insurer": "Your insurer",
-    "you": "You pay",
-    "line": "You pay your deductible, nothing more.",
-    "find": "It’s on your policy’s declarations page. Can’t find it? Call — we’ll look with you."
+  "why": {
+    "kicker": "Why Ona",
+    "title": "Three things we do on every job",
+    "items": [
+      {
+        "title": "Document everything",
+        "text": "Thermal images, moisture readings, daily photos and an Xactimate scope — on every job, not just the big ones."
+      },
+      {
+        "title": "One crew, start to finish",
+        "text": "Mitigation, demolition, repair and the finish carpentry are the same people. No hand-offs to subs you've never met."
+      },
+      {
+        "title": "Local",
+        "text": "Based in Vancouver, Washington. Registered with WA L&I — ONARER*748K8. Check it before you call."
+      }
+    ]
   },
-  "faqTitle": "Quick answers.",
+  "areas": {
+    "kicker": "Service area",
+    "title": "Clark County & the Portland metro",
+    "wa": "Washington",
+    "or": "Oregon",
+    "otherTitle": "Not on the list?",
+    "otherText": "Call anyway — if we can't get there fast, we'll say so.",
+    "otherCall": "Call"
+  },
+  "faqKicker": "Questions",
+  "faqTitle": "Straight answers",
   "faqs": [
     {
       "q": "Can I just call?",
       "a": "Yes. A person answers 24/7 at {phone}. Calls and texts go to the same number."
     },
     {
+      "q": "How fast can you get here?",
+      "a": "Our on-site target is 60 minutes anywhere in the Portland metro, 24/7. For severe emergencies we send the closest available crew right away."
+    },
+    {
       "q": "Do you work with my insurance?",
-      "a": "Yes. We document the loss — photos, moisture readings, a scope in Xactimate — and share it with your adjuster. Your carrier decides coverage. You pay your deductible, nothing more."
+      "a": "Yes. We document the loss — photos, moisture readings, a scope in Xactimate — and share it with your adjuster. Your carrier decides coverage, and we bill them directly for covered repairs."
     },
     {
       "q": "Someone else did the drying. Can you do the rebuild?",
@@ -158,5 +370,11 @@
       "q": "Are you licensed?",
       "a": "Ona Restoration & Remodeling LLC holds Washington contractor registration ONARER*748K8, verifiable at secure.lni.wa.gov/verify. Our technicians are IICRC-certified in water damage restoration, applied structural drying, microbial remediation, and fire and smoke restoration."
     }
-  ]
+  ],
+  "final": {
+    "title": "Damage right now?",
+    "text": "Call or text — a person answers 24/7.",
+    "call": "Call 24/7",
+    "textIt": "Text a photo"
+  }
 }

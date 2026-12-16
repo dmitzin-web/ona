@@ -54,7 +54,7 @@ export default function AboutPage() {
       <section className="bg-charcoal">
         <div className="mx-auto max-w-7xl px-6 py-20 lg:px-10">
           <p className="eyebrow text-ivory/72">{t.hero.eyebrow}</p>
-          <h1 className="text-ivory mt-6 max-w-3xl text-5xl font-light leading-[1.05] tracking-tight sm:text-6xl">
+          <h1 className="text-ivory mt-6 max-w-3xl text-5xl font-bold leading-[1.05] tracking-tight sm:text-6xl">
             {t.hero.title}
           </h1>
           <div className="mt-16 grid gap-12 lg:grid-cols-12">
@@ -69,7 +69,7 @@ export default function AboutPage() {
                     "owner", without the r. */}
                 <p>
                   {t.hero.intro.beforePronunciation}{" "}
-                  <span className="font-mono text-ivory">
+                  <span className="font-bold text-ivory">
                     {t.hero.intro.pronunciation}
                   </span>
                   {t.hero.intro.afterPronunciation}
@@ -119,7 +119,7 @@ export default function AboutPage() {
       <section id="founder" className="border-t border-ivory/10 bg-charcoal scroll-mt-24">
         <div className="mx-auto max-w-7xl px-6 py-20 lg:px-10">
           <p className="eyebrow text-ivory/72">Founder</p>
-          <h2 className="text-ivory mt-6 max-w-3xl text-4xl font-light leading-tight tracking-tight sm:text-5xl">
+          <h2 className="text-ivory mt-6 max-w-3xl text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
             Founded and led by Dmitry Zinovyev.
           </h2>
           <div className="mt-12 grid gap-12 lg:grid-cols-12">
@@ -185,7 +185,7 @@ export default function AboutPage() {
       <section className="border-t border-ivory/10 bg-charcoal-soft">
         <div className="mx-auto max-w-7xl px-6 py-20 lg:px-10">
           <p className="eyebrow text-ivory/72">{t.howWeWork.eyebrow}</p>
-          <h2 className="text-ivory mt-6 max-w-3xl text-4xl font-light leading-tight tracking-tight sm:text-5xl">
+          <h2 className="text-ivory mt-6 max-w-3xl text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
             {t.howWeWork.title}
           </h2>
           <div className="mt-14 grid gap-px overflow-hidden border border-ivory/10 bg-charcoal/10 md:grid-cols-3">
@@ -213,7 +213,7 @@ export default function AboutPage() {
       <section className="border-t border-ivory/10 bg-charcoal text-ivory">
         <div className="mx-auto max-w-7xl px-6 py-20 lg:px-10">
           <p className="eyebrow text-warm-gray-soft">{t.setup.eyebrow}</p>
-          <h2 className="text-ivory mt-6 max-w-3xl text-4xl font-light leading-tight tracking-tight sm:text-5xl">
+          <h2 className="text-ivory mt-6 max-w-3xl text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
             {t.setup.title}
           </h2>
           <dl className="mt-14 grid gap-x-8 gap-y-10 sm:grid-cols-3">
@@ -286,7 +286,7 @@ function Stat({
   return (
     <div>
       <dt className="eyebrow text-ivory/70">{label}</dt>
-      <dd className="mt-4 text-3xl font-light tracking-tight text-ivory">
+      <dd className="mt-4 text-3xl font-bold tracking-tight text-ivory">
         {value}
       </dd>
       <p className="mt-3 text-xs leading-relaxed text-ivory/70">{note}</p>

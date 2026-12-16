@@ -95,7 +95,7 @@ function renderSection(s: PostSection, i: number) {
       return (
         <h2
           key={i}
-          className="mt-14 text-3xl font-light leading-tight tracking-tight text-ivory sm:text-4xl"
+          className="mt-14 text-3xl font-bold leading-tight tracking-tight text-ivory sm:text-4xl"
         >
           {s.text}
         </h2>
@@ -195,7 +195,7 @@ export default async function BlogPostPage(
               minutes: String(post.readingMinutes),
             })}
           </p>
-          <h1 className="text-ivory mt-6 text-4xl font-light leading-[1.1] tracking-tight sm:text-5xl">
+          <h1 className="text-ivory mt-6 text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl">
             {post.title}
           </h1>
           <p className="mt-8 text-lg leading-relaxed text-ivory/85">
@@ -224,7 +224,7 @@ export default async function BlogPostPage(
         <section className="border-t border-ivory/10 bg-charcoal">
           <div className="mx-auto max-w-7xl px-6 py-16 lg:px-10">
             <p className="eyebrow text-ivory/72">{t.help.eyebrow}</p>
-            <h2 className="text-ivory mt-4 max-w-3xl text-3xl font-light leading-tight tracking-tight sm:text-4xl">
+            <h2 className="text-ivory mt-4 max-w-3xl text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
               {fillVarsDeep(t.help.title, { service: service.shortName })}
             </h2>
             <ul className="mt-10 grid gap-px overflow-hidden border border-ivory/10 bg-charcoal/10 sm:grid-cols-2 lg:grid-cols-4">

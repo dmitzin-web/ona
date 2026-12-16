@@ -43,7 +43,7 @@ export function Footer() {
           <dl className="mt-6 grid grid-cols-1 gap-1 text-xs text-white/70">
             <div className="flex flex-wrap gap-x-2">
               <dt className="eyebrow text-white/66">{t.credentials.waLabel}</dt>
-              <dd className="font-mono">
+              <dd className="font-bold">
                 <a
                   href="https://secure.lni.wa.gov/verify/"
                   rel="noopener"
@@ -57,12 +57,12 @@ export function Footer() {
             {t.credentials.orStatus && (
               <div className="flex flex-wrap gap-x-2">
                 <dt className="eyebrow text-white/66">{t.credentials.orLabel}</dt>
-                <dd className="font-mono">{t.credentials.orStatus}</dd>
+                <dd className="font-bold">{t.credentials.orStatus}</dd>
               </div>
             )}
             <div className="flex flex-wrap gap-x-2">
               <dt className="eyebrow text-white/66">{t.credentials.iicrcLabel}</dt>
-              <dd className="font-mono">{t.credentials.iicrcStatus}</dd>
+              <dd className="font-bold">{t.credentials.iicrcStatus}</dd>
             </div>
           </dl>
         </div>
@@ -142,7 +142,7 @@ export function Footer() {
           <span className="eyebrow text-white/68">{t.byCityTitle}</span>
           <span
             aria-hidden="true"
-            className="inline-flex h-6 w-6 items-center justify-center text-xl font-light leading-none text-white/72 transition-transform duration-200 group-open:rotate-45"
+            className="inline-flex h-6 w-6 items-center justify-center text-xl font-bold leading-none text-white/72 transition-transform duration-200 group-open:rotate-45"
           >
             +
           </span>

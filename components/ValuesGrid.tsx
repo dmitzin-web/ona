@@ -22,7 +22,7 @@ export function ValuesGrid({
         >
           {chrome.values.eyebrow}
         </p>
-        <h2 className="text-ivory mt-6 max-w-2xl text-4xl font-light leading-tight tracking-tight sm:text-5xl">
+        <h2 className="text-ivory mt-6 max-w-2xl text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
           {chrome.values.title}
         </h2>
 

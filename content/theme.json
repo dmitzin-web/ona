@@ -1,11 +1,11 @@
 {
   "ground": "#ffffff",
-  "ink": "#172124",
-  "band": "#e9f0ef",
-  "well": "#d8e5e3",
-  "line": "#dce7e5",
-  "accent": "#00776d",
-  "surface": "#073b3a",
-  "action": "#d23c29",
-  "radius": 2
+  "ink": "#0f2340",
+  "band": "#eef3f9",
+  "well": "#dce4ee",
+  "line": "#dce4ee",
+  "accent": "#b8430a",
+  "surface": "#0f2340",
+  "action": "#cc4a08",
+  "radius": 8
 }

@@ -23,7 +23,7 @@ export default function QuoteThanksPage() {
     <section className="bg-charcoal">
       <div className="mx-auto max-w-3xl px-6 py-32 text-center lg:px-10">
         <p className="eyebrow text-ivory/72">{t.eyebrow}</p>
-        <h1 className="text-ivory mt-6 text-5xl font-light leading-[1.05] tracking-tight sm:text-6xl">
+        <h1 className="text-ivory mt-6 text-5xl font-bold leading-[1.05] tracking-tight sm:text-6xl">
           {t.title}
         </h1>
         <p className="mt-8 text-lg leading-relaxed text-ivory/85">{t.body}</p>

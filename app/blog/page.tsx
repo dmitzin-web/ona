@@ -39,7 +39,7 @@ export default function BlogIndex() {
       <section className="bg-charcoal">
         <div className="mx-auto max-w-7xl px-6 py-20 lg:px-10">
           <p className="eyebrow text-ivory/72">{t.hero.eyebrow}</p>
-          <h1 className="text-ivory mt-6 max-w-3xl text-5xl font-light leading-[1.05] tracking-tight sm:text-6xl">
+          <h1 className="text-ivory mt-6 max-w-3xl text-5xl font-bold leading-[1.05] tracking-tight sm:text-6xl">
             {t.hero.title}
           </h1>
           <p className="mt-8 max-w-2xl text-lg leading-relaxed text-ivory/85">
@@ -66,7 +66,7 @@ export default function BlogIndex() {
                     </p>
                   </div>
                   <div className="lg:col-span-9">
-                    <h2 className="text-2xl font-light leading-tight tracking-tight text-ivory sm:text-3xl">
+                    <h2 className="text-2xl font-bold leading-tight tracking-tight text-ivory sm:text-3xl">
                       {p.title}
                     </h2>
                     <p className="mt-4 max-w-2xl text-base leading-relaxed text-ivory/85">

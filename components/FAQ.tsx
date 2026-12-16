@@ -14,7 +14,7 @@ export function FAQ({
       <div className="mx-auto grid max-w-7xl gap-12 px-6 py-24 lg:grid-cols-12 lg:px-10">
         <div className="lg:col-span-4">
           <p className="eyebrow text-ivory/72">{chrome.faq.eyebrow}</p>
-          <h2 className="text-ivory mt-6 text-4xl font-light leading-tight tracking-tight sm:text-5xl">
+          <h2 className="text-ivory mt-6 text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
             {title}
           </h2>
         </div>
@@ -33,7 +33,7 @@ export function FAQ({
                 <span
                   data-faq-toggle
                   aria-hidden="true"
-                  className="mt-1 inline-flex h-6 w-6 flex-none items-center justify-center text-2xl font-light leading-none text-ivory transition-transform duration-200"
+                  className="mt-1 inline-flex h-6 w-6 flex-none items-center justify-center text-2xl font-bold leading-none text-ivory transition-transform duration-200"
                 >
                   +
                 </span>

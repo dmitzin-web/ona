@@ -246,7 +246,10 @@ Washington contractor rules and FTC substantiation. Each has bitten before.
   WA registration number instead — it is required in advertising anyway
   (RCW 18.27.100(3)): `ONARER*748K8`, verifiable at secure.lni.wa.gov/verify.
 - **Deductibles:** never offer to absorb or waive one (RCW 48.30.230).
-  "You pay your deductible, nothing more" is the approved line.
+  The approved line is now "We work with your insurance company on covered
+  repairs" (+ "Your deductible is set by your policy") — it promises no
+  amount before coverage is checked. "You pay your deductible, nothing
+  more" is still legal but no longer used.
 - **No unsubstantiated claims:** no response-time promises we can't keep
   (e.g. Spokane is ~350 miles away), no invented review counts, project
   counts, client names, casualty or structure figures.
@@ -257,15 +260,19 @@ Washington contractor rules and FTC substantiation. Each has bitten before.
   constraints for that page. Read it before touching the page.
 
 ## Design system
-- Token names are inverted from the old dark site; read by role:
-  `ivory` = ink (#172124), `charcoal` = ground (#fff),
-  `charcoal-soft` = mist section band, `gold` = the teal accent. Renaming
-  them would touch ~1100 classes for no gain — don't.
-- Coral (`coral`) is for the Call action only. Teal is for links, UI and
-  status. Deep teal (`brand`) is a full-bleed surface, one or two per page.
-  No opacity masks on ink (`text-ivory/85` etc.) — use `warm-gray`.
-- Radius `rounded-[2px]`. Satoshi for everything; mono (`.eyebrow`) only
-  for small labels, dates, credentials.
+- **Navy & orange since Dec 2026**, set in `content/theme.json` (the admin's
+  Appearance roles), not by editing classes: ink/surface navy #0f2340,
+  band #eef3f9, accent (small type, links) burnt orange #b8430a, action
+  (Call fills, white type) #cc4a08, `coral-bright` #ff6a13 for marks on
+  navy, radius 8 (overrides every `rounded-[2px]`). Headings are bold —
+  thin light headings and mono labels read as an engineering office.
+- Token names are from older palettes; read by role:
+  `ivory` = ink, `charcoal` = ground (#fff), `charcoal-soft` = band,
+  `teal`/`gold` = the accent (now orange), `coral` = Call, `brand` = the
+  navy surface. Renaming them would touch ~1100 classes for no gain — don't.
+- Coral (`coral`) fills are for calls to act. Navy (`brand`) is a
+  full-bleed surface. No opacity masks on ink — use `warm-gray`.
+- Satoshi for everything; `.eyebrow` is Satoshi bold small caps.
 - Logo (`components/Logo.tsx`): the wordmark is **ONA in capitals with a
   chevron as the letter A** — per the brand book. It only works in caps.
   Running copy, titles and metadata say "Ona Restoration" (pronounced

@@ -28,7 +28,7 @@ export function MoldSections({ service }: { service: Service }) {
       <section className="bg-charcoal text-ivory">
         <div className="mx-auto max-w-7xl px-6 pb-20 pt-10 lg:px-10 lg:pb-24 lg:pt-14">
           <p className="eyebrow text-gold">{t.hero.eyebrow}</p>
-          <h1 className="text-ivory mt-8 max-w-4xl text-5xl font-light leading-[1.04] tracking-tight sm:text-6xl">
+          <h1 className="text-ivory mt-8 max-w-4xl text-5xl font-bold leading-[1.04] tracking-tight sm:text-6xl">
             {t.hero.titleLead}{" "}
             <span className="text-ivory/70">{t.hero.titleRest}</span>
           </h1>
@@ -67,7 +67,7 @@ export function MoldSections({ service }: { service: Service }) {
           <div className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <p className="eyebrow text-ivory/72">{t.why.eyebrow}</p>
-              <h2 className="text-ivory mt-6 text-4xl font-light leading-[1.1] tracking-tight sm:text-5xl">
+              <h2 className="text-ivory mt-6 text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl">
                 {t.why.title}
               </h2>
             </div>
@@ -84,13 +84,13 @@ export function MoldSections({ service }: { service: Service }) {
       <section className="bg-charcoal text-ivory">
         <div className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
           <p className="eyebrow text-gold">{t.method.eyebrow}</p>
-          <h2 className="text-ivory mt-6 max-w-3xl text-4xl font-light leading-tight tracking-tight sm:text-5xl">
+          <h2 className="text-ivory mt-6 max-w-3xl text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
             {t.method.title}
           </h2>
           <ol className="mt-16 grid gap-px overflow-hidden border border-ivory/15 bg-charcoal-mute sm:grid-cols-2 lg:grid-cols-3">
             {service.process.map((p, i) => (
               <li key={p.step} className="bg-charcoal p-8">
-                <p className="text-2xl font-light text-gold">
+                <p className="text-2xl font-bold text-gold">
                   {String(i + 1).padStart(2, "0")}
                 </p>
                 <h3 className="mt-4 text-lg font-medium tracking-tight text-ivory">
@@ -109,7 +109,7 @@ export function MoldSections({ service }: { service: Service }) {
       <section className="bg-charcoal-soft">
         <div className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
           <p className="eyebrow text-ivory/72">{t.whyOna.eyebrow}</p>
-          <h2 className="text-ivory mt-6 max-w-3xl text-4xl font-light leading-tight tracking-tight sm:text-5xl">
+          <h2 className="text-ivory mt-6 max-w-3xl text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
             {t.whyOna.title}
           </h2>
           <div className="mt-14 grid gap-px overflow-hidden border border-ivory/10 bg-charcoal/10 md:grid-cols-2 lg:grid-cols-3">
@@ -132,7 +132,7 @@ export function MoldSections({ service }: { service: Service }) {
         <div className="mx-auto max-w-5xl px-6 py-24 lg:px-10">
           <div className="border-l-2 border-gold pl-8">
             <p className="eyebrow text-gold">{t.health.eyebrow}</p>
-            <p className="mt-6 text-2xl font-light leading-snug tracking-tight text-ivory sm:text-3xl">
+            <p className="mt-6 text-2xl font-bold leading-snug tracking-tight text-ivory sm:text-3xl">
               {t.health.lead}
             </p>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ivory/85">
@@ -148,7 +148,7 @@ export function MoldSections({ service }: { service: Service }) {
           <div className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-4">
               <p className="eyebrow text-ivory/72">{t.signs.eyebrow}</p>
-              <h2 className="text-ivory mt-6 text-4xl font-light leading-tight tracking-tight sm:text-5xl">
+              <h2 className="text-ivory mt-6 text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
                 {t.signs.title}
               </h2>
               <p className="mt-6 text-base leading-relaxed text-ivory/80">

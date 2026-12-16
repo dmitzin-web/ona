@@ -170,7 +170,7 @@ export default async function ServiceCityPage({
           <p className="eyebrow text-warm-gray-soft">
             {t.hero.eyebrow}
           </p>
-          <h1 className="text-ivory mt-8 max-w-3xl text-4xl font-light leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
+          <h1 className="text-ivory mt-8 max-w-3xl text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
             {t.hero.titleLead}{" "}
             <span className="font-medium">{t.hero.titleCity}</span>
             {t.hero.titleEnd}
@@ -198,7 +198,7 @@ export default async function ServiceCityPage({
             <div className="lg:col-span-4">
               {Icon && <Icon className="h-12 w-12 stroke-current text-ivory" />}
               <p className="eyebrow mt-6 text-ivory/72">{t.about.eyebrow}</p>
-              <h2 className="text-ivory mt-4 text-3xl font-light leading-tight tracking-tight sm:text-4xl">
+              <h2 className="text-ivory mt-4 text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
                 {t.about.title}
               </h2>
             </div>
@@ -217,7 +217,7 @@ export default async function ServiceCityPage({
           <div className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <p className="eyebrow text-ivory/72">{t.local.eyebrow}</p>
-              <h2 className="text-ivory mt-4 text-3xl font-light leading-tight tracking-tight sm:text-4xl">
+              <h2 className="text-ivory mt-4 text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
                 {t.local.title}
               </h2>
               <p className="mt-6 max-w-md text-base leading-relaxed text-ivory/85">
@@ -266,7 +266,7 @@ export default async function ServiceCityPage({
       <section className="bg-charcoal-soft">
         <div className="mx-auto max-w-7xl px-6 py-20 lg:px-10">
           <p className="eyebrow text-ivory/72">{t.process.eyebrow}</p>
-          <h2 className="text-ivory mt-4 text-3xl font-light leading-tight tracking-tight sm:text-4xl">
+          <h2 className="text-ivory mt-4 text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
             {t.process.title}
           </h2>
           <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
@@ -278,7 +278,7 @@ export default async function ServiceCityPage({
                 <p className="eyebrow text-ivory/68">
                   {String(i + 1).padStart(2, "0")}
                 </p>
-                <h3 className="text-ivory mt-3 text-xl font-light tracking-tight">
+                <h3 className="text-ivory mt-3 text-xl font-bold tracking-tight">
                   {p.step.replace(/^\d+\.\s*/, "")}
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-ivory/80">
@@ -406,7 +406,7 @@ function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div>
       <dt className="eyebrow text-ivory/68">{label}</dt>
-      <dd className="mt-2 text-xl font-light tracking-tight text-ivory">
+      <dd className="mt-2 text-xl font-bold tracking-tight text-ivory">
         {value}
       </dd>
     </div>

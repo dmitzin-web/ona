@@ -96,7 +96,7 @@ export default async function ServicePage(
                 <p className="eyebrow text-warm-gray-soft">
                   {t.hero.eyebrow}
                 </p>
-                <h1 className="text-ivory mt-8 text-5xl font-light leading-[1.05] tracking-tight sm:text-6xl">
+                <h1 className="text-ivory mt-8 text-5xl font-bold leading-[1.05] tracking-tight sm:text-6xl">
                   {t.hero.title}{" "}
                   <span className="block text-ivory/72 sm:text-5xl">
                     {t.hero.titleSub}
@@ -148,7 +148,7 @@ export default async function ServicePage(
                 key={b.heading}
                 className="grid gap-10 border-t border-ivory/15 pt-12 lg:grid-cols-12"
               >
-                <h2 className="text-ivory text-3xl font-light leading-tight tracking-tight sm:text-4xl lg:col-span-4">
+                <h2 className="text-ivory text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:col-span-4">
                   {b.heading}
                 </h2>
                 <div className="space-y-5 lg:col-span-8">
@@ -168,7 +168,7 @@ export default async function ServicePage(
       <section className="bg-charcoal text-ivory">
         <div className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
           <p className="eyebrow text-warm-gray-soft">{t.process.eyebrow}</p>
-          <h2 className="text-ivory mt-6 max-w-3xl text-4xl font-light leading-tight tracking-tight sm:text-5xl">
+          <h2 className="text-ivory mt-6 max-w-3xl text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
             {t.process.title}
           </h2>
           <ol className="mt-16 grid gap-px overflow-hidden border border-ivory/15 bg-charcoal-mute sm:grid-cols-2 lg:grid-cols-3">
@@ -198,7 +198,7 @@ export default async function ServicePage(
           <div className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-4">
               <p className="eyebrow text-ivory/72">{t.signs.eyebrow}</p>
-              <h2 className="text-ivory mt-6 text-4xl font-light leading-tight tracking-tight sm:text-5xl">
+              <h2 className="text-ivory mt-6 text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
                 {t.signs.title}
               </h2>
               <p className="mt-6 text-base leading-relaxed text-ivory/80">
@@ -270,7 +270,7 @@ export default async function ServicePage(
               <p className="eyebrow text-ivory/72">
                 {t.cities.eyebrow}
               </p>
-              <h2 className="text-ivory mt-4 text-3xl font-light leading-tight tracking-tight sm:text-4xl">
+              <h2 className="text-ivory mt-4 text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
                 {t.cities.title}
               </h2>
             </div>

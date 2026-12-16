@@ -33,7 +33,7 @@ export default function ContactPage() {
       <section className="bg-charcoal">
         <div className="mx-auto max-w-7xl px-6 py-20 lg:px-10">
           <p className="eyebrow text-ivory/72">{t.hero.eyebrow}</p>
-          <h1 className="text-ivory mt-6 max-w-3xl text-5xl font-light leading-[1.05] tracking-tight sm:text-6xl">
+          <h1 className="text-ivory mt-6 max-w-3xl text-5xl font-bold leading-[1.05] tracking-tight sm:text-6xl">
             {t.hero.title}
           </h1>
           <p className="mt-8 max-w-2xl text-lg leading-relaxed text-ivory/85">
@@ -43,7 +43,7 @@ export default function ContactPage() {
           <div className="mt-14 grid gap-px overflow-hidden border border-ivory/10 bg-charcoal/10 md:grid-cols-2">
             <PhoneLink className="group block bg-charcoal p-10 text-ivory transition hover:bg-charcoal-soft">
               <p className="eyebrow text-warm-gray-soft">{t.phoneCard.eyebrow}</p>
-              <p className="mt-6 flex items-center gap-4 whitespace-nowrap text-3xl font-light tracking-tight sm:text-4xl">
+              <p className="mt-6 flex items-center gap-4 whitespace-nowrap text-3xl font-bold tracking-tight sm:text-4xl">
                 <PhoneIcon className="h-8 w-8 stroke-current" />
                 {site.phoneDisplay}
               </p>
@@ -52,7 +52,7 @@ export default function ContactPage() {
 
             <EmailLink className="group block bg-charcoal p-10 transition hover:bg-charcoal-soft">
               <p className="eyebrow text-ivory/72">{t.emailCard.eyebrow}</p>
-              <p className="mt-6 text-2xl font-light tracking-tight text-ivory break-words">
+              <p className="mt-6 text-2xl font-bold tracking-tight text-ivory break-words">
                 {site.email}
               </p>
               <p className="mt-6 text-sm text-ivory/80">{t.emailCard.note}</p>
@@ -60,7 +60,7 @@ export default function ContactPage() {
           </div>
 
           <div className="mt-20 border-t border-ivory/10 pt-16">
-            <h2 className="text-ivory text-3xl font-light tracking-tight sm:text-4xl">
+            <h2 className="text-ivory text-3xl font-bold tracking-tight sm:text-4xl">
               {t.afterCall.title}
             </h2>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-ivory/80">
@@ -84,7 +84,7 @@ export default function ContactPage() {
           </div>
 
           <div className="mt-20 border-t border-ivory/10 pt-16">
-            <h2 className="text-ivory text-3xl font-light tracking-tight sm:text-4xl">
+            <h2 className="text-ivory text-3xl font-bold tracking-tight sm:text-4xl">
               {t.hq.title}
             </h2>
             <div className="mt-10 grid gap-12 md:grid-cols-3">

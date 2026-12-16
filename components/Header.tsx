@@ -119,8 +119,7 @@ export function Header() {
   // the remodel prospect is browsing calmly and will meet "Start a
   // project" on the remodeling pages; the water-at-2am visitor will not
   // go looking.
-  // The homepage's first screen is deep teal, so its header is too, with
-  // white type — one dark block instead of a white bar over it.
+  // The header is the same white bar on every page, the homepage included.
   const onHome = pathname === "/";
   const isRemodel =
     pathname.startsWith("/services/remodeling") ||
@@ -141,12 +140,12 @@ export function Header() {
     // The shadow is the one on the site: a sticky bar is a genuine
     // physical layer above the scrolling page, which is the only case
     // the design brief allows a shadow for.
-    <header className={onHome ? "border-b border-white/10 bg-brand" : "border-b border-line bg-charcoal shadow-[0_10px_30px_-26px_rgba(23,33,36,0.65)]"}>
+    <header className="border-b border-line bg-charcoal shadow-[0_10px_30px_-26px_rgba(15,35,64,0.65)]">
       {/* Tighter on phones. The strip and the bar are both pinned now, so
           every pixel here is permanently subtracted from the viewport. */}
       <div className={`mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-3 transition-[padding] duration-200 md:py-4 lg:px-10 ${scrolled ? "lg:py-2" : ""}`}>
         <span className={`origin-left transition-transform duration-200 ${scrolled ? "lg:scale-[0.86]" : ""}`}>
-          <Logo variant="horizontal" tone={onHome ? "dark" : "light"} />
+          <Logo variant="horizontal" tone="light" />
         </span>
 
         {/* Desktop nav. Was 14px / weight 400 / text-ivory/85, which was
@@ -161,7 +160,7 @@ export function Header() {
             opacity difference between 85% and 100% is not a state a
             reader can see; a underline is. */}
         <nav aria-label={t.navAriaLabel} className="hidden lg:block">
-          <ul className={`flex items-center gap-8 text-[15px] font-[450] ${onHome ? "text-charcoal" : "text-ivory"}`}>
+          <ul className="flex items-center gap-8 text-[15px] font-bold text-ivory">
             {nav.map((item, i) => {
               if (item.mobileOnly) return null;
               const active = isActive(item.href);
@@ -170,9 +169,9 @@ export function Header() {
                   <Link
                     href={item.href}
                     aria-current={active ? "page" : undefined}
-                    className={`underline-offset-[7px] transition ${onHome ? "hover:text-[#9FE0D6]" : "hover:text-teal"} ${
+                    className={`underline-offset-[7px] transition hover:text-teal ${
                       active
-                        ? "font-medium text-teal underline decoration-teal decoration-1"
+                        ? "text-teal underline decoration-teal decoration-2"
                         : ""
                     }`}
                   >
@@ -209,7 +208,7 @@ export function Header() {
           <a
             href={`tel:${site.phone}`}
             aria-label={t.callAriaLabel}
-            className={`inline-flex items-center gap-2 rounded-[2px] bg-coral px-4 py-2.5 text-[14px] font-semibold text-white transition hover:brightness-90 md:px-5 ${onHome && heroCtas ? "pointer-events-none invisible opacity-0" : "opacity-100"}`}
+            className={`inline-flex items-center gap-2 rounded-[2px] bg-coral px-4 py-2.5 text-[15px] font-bold text-white transition hover:brightness-90 md:px-5 ${onHome && heroCtas ? "pointer-events-none invisible opacity-0" : "opacity-100"}`}
           >
             <span
               aria-hidden="true"
@@ -230,14 +229,14 @@ export function Header() {
           {isRemodel ? (
             <Link
               href="/start-project"
-              className={`hidden rounded-[2px] border px-5 py-2.5 text-[14px] font-medium transition sm:inline-flex ${onHome ? "border-charcoal text-charcoal hover:bg-charcoal hover:text-brand" : "border-ivory text-ivory hover:bg-brand hover:text-charcoal"} ${onHome && heroCtas ? "pointer-events-none invisible opacity-0" : "opacity-100"}`}
+              className={`hidden rounded-[2px] border-2 px-5 py-2.5 text-[14px] font-bold transition sm:inline-flex border-ivory text-ivory hover:bg-brand hover:text-charcoal ${onHome && heroCtas ? "pointer-events-none invisible opacity-0" : "opacity-100"}`}
             >
               {t.startProject}
             </Link>
           ) : (
             <a
               href={PHOTO_SMS}
-              className={`hidden rounded-[2px] border px-5 py-2.5 text-[14px] font-medium transition sm:inline-flex ${onHome ? "border-charcoal text-charcoal hover:bg-charcoal hover:text-brand" : "border-ivory text-ivory hover:bg-brand hover:text-charcoal"} ${onHome && heroCtas ? "pointer-events-none invisible opacity-0" : "opacity-100"}`}
+              className={`hidden rounded-[2px] border-2 px-5 py-2.5 text-[14px] font-bold transition sm:inline-flex border-ivory text-ivory hover:bg-brand hover:text-charcoal ${onHome && heroCtas ? "pointer-events-none invisible opacity-0" : "opacity-100"}`}
             >
               {t.sendPhotos}
             </a>
@@ -248,7 +247,7 @@ export function Header() {
             <summary
               aria-label={t.menuButton}
               aria-controls="mobile-nav"
-              className={`inline-flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-full border transition [&::-webkit-details-marker]:hidden ${onHome ? "border-white/30 text-charcoal hover:border-white/60" : "border-line text-ivory hover:border-ivory/45"}`}
+              className={`inline-flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-full border transition [&::-webkit-details-marker]:hidden border-line text-ivory hover:border-ivory/45`}
             >
               <span className="sr-only">{t.menuButtonText}</span>
               <span aria-hidden="true" className="relative block h-3 w-5">
