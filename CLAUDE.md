@@ -264,7 +264,7 @@ Washington contractor rules and FTC substantiation. Each has bitten before.
   Appearance roles), not by editing classes: ink/surface navy #0f2340,
   band #eef3f9, accent (small type, links) burnt orange #b8430a, action
   (Call fills, white type) #cc4a08, `coral-bright` #ff6a13 for marks on
-  navy, radius 8 (overrides every `rounded-[2px]`). Headings are bold —
+  navy, radius 4 (overrides every `rounded-[2px]`). Headings are bold —
   thin light headings and mono labels read as an engineering office.
 - Token names are from older palettes; read by role:
   `ivory` = ink, `charcoal` = ground (#fff), `charcoal-soft` = band,
