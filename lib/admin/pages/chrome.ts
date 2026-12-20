@@ -52,6 +52,12 @@ export const CHROME: SectionDef = {
       { kind: "text", key: "navAriaLabel", label: `Name of the menu ${SR}`, required: true },
       { kind: "text", key: "mobileNavAriaLabel", label: `Name of the phone menu ${SR}`, required: true },
     ] },
+    { kind: "object", key: "mobileBar", label: "Call / Text bar on phones", hint: "Fixed to the bottom of the screen on phones and tablets. The number is the one in Company details.", fields: [
+      { kind: "text", key: "call", label: "Call button", required: true, hint: "Followed by the phone number." },
+      { kind: "text", key: "text", label: "Text button", required: true },
+      { kind: "text", key: "textBody", label: "Message the text button starts with", required: true },
+      { kind: "text", key: "project", label: "Second button on remodeling pages", required: true, hint: "Opens the project form instead of a text." },
+    ] },
     { kind: "object", key: "breadcrumbs", label: "Trail of links at the top of inner pages", fields: [
       { kind: "text", key: "ariaLabel", label: `Name of the trail ${SR}`, required: true },
     ] },

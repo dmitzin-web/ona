@@ -304,7 +304,7 @@ export function AskOna() {
         type="button"
         aria-label={t.openButton}
         onClick={() => window.dispatchEvent(new Event("askona:open"))}
-        className="fixed bottom-4 right-4 z-30 inline-flex h-11 w-11 items-center justify-center rounded-full bg-brand text-white shadow-lg transition hover:bg-brand-2"
+        className="fixed bottom-[calc(85px+env(safe-area-inset-bottom))] right-4 z-30 lg:bottom-4 inline-flex h-11 w-11 items-center justify-center rounded-full bg-brand text-white shadow-lg transition hover:bg-brand-2"
         style={{ marginBottom: "env(safe-area-inset-bottom, 0px)" }}
       >
         <ChatIcon className="h-5 w-5" />

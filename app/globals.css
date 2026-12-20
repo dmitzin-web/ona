@@ -107,6 +107,8 @@
 
   --font-display: var(--font-satoshi), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-satoshi), ui-sans-serif, system-ui, sans-serif;
+  /* Condensed display face: H1/H2 and the phone number (app/fonts.ts). */
+  --font-cond: var(--font-barlow-condensed), "Arial Narrow", var(--font-satoshi), sans-serif;
   /* Mono is seasoning, not a second body font: status, dates, project
      numbers, credentials, small technical labels. It buys the
      field-report register the brand wants. Deliberately a system stack
@@ -255,4 +257,13 @@ body:has(.wildfire-page) header a[href^="tel:"]:hover {
 body:has(.ona-admin) .promo-strip,
 body:has(.ona-admin) > footer {
   display: none;
+}
+
+/* Room under the page for the fixed Call / Text bar on phones and tablets
+   (components/MobileBar.tsx), so it never covers the footer's registration
+   number. Only while the bar is on the page — /admin has none. */
+@media (max-width: 1023.98px) {
+  body:has([data-mobile-bar]) {
+    padding-bottom: calc(73px + env(safe-area-inset-bottom));
+  }
 }

@@ -4,143 +4,45 @@
     "description": "Remodeling, mold remediation, and restoration in Vancouver, WA — without the chaos. Every project comes with a live page: photos, daily updates, and what's next. One team from emergency cleanup to final paint."
   },
   "hero": {
-    "title": "Water in the house? Fire, smoke or mold?",
-    "sub": "Call us. A person picks up at any hour, comes out, stops the damage, and the same crew puts the house back together afterward.",
-    "where": "We're in Vancouver, WA and work across Clark County and the Portland area.",
+    "title": "Water, fire or mold damage?",
+    "sub": "Call us. We'll ask what happened, then tell you who's coming and when.",
     "call": "Call",
-    "text": "or text us a photo",
+    "text": "Text us a photo instead",
     "smsBody": "Hi Ona, here's a photo of the damage:",
-    "reg": "WA contractor registration ONARER*748K8. You can look it up with L&I before you call.",
-    "photoNote": "One of ours:"
+    "what": "Water, fire, smoke, mold and storm damage. Dry-out, cleanup and the rebuild after.",
+    "where": "Vancouver, WA and the Portland area"
   },
-  "now": {
-    "title": "While you wait for us",
-    "text": "What to do in the first hour. It also helps your insurance claim.",
-    "groups": [
-      {
-        "slug": "water-damage",
-        "title": "Water",
-        "steps": [
-          {
-            "strong": "Shut off the main valve.",
-            "text": "It's usually in the garage, basement, crawlspace or next to the water heater."
-          },
-          {
-            "strong": "Turn off power at the breaker",
-            "text": "if water is near outlets, and only if you can reach the panel without standing in water."
-          },
-          {
-            "strong": "Take photos before you move anything.",
-            "text": "Wide shots first, then close-ups."
-          }
-        ],
-        "warn": "If the ceiling is sagging, stay out from under it."
-      },
-      {
-        "slug": "fire-damage",
-        "title": "Fire and smoke",
-        "steps": [
-          {
-            "strong": "Wait for the fire department to say it's safe",
-            "text": "before you go back in."
-          },
-          {
-            "strong": "Don't wipe the soot.",
-            "text": "It smears and sets into paint and fabric."
-          },
-          {
-            "strong": "Leave the heating and AC off.",
-            "text": "It pushes soot through the whole house."
-          }
-        ],
-        "warn": "If you smell burning or hear sparking, get out and call 911."
-      },
-      {
-        "slug": "mold-removal",
-        "title": "Mold",
-        "steps": [
-          {
-            "strong": "Don't scrub it or spray it with bleach.",
-            "text": "That puts spores in the air."
-          },
-          {
-            "strong": "Close the door to the room",
-            "text": "and keep fans off."
-          },
-          {
-            "strong": "Look for where the water is coming from:",
-            "text": "a leak, a damp crawlspace, a bathroom without a fan."
-          }
-        ],
-        "warn": "If you're having trouble breathing indoors, leave the house and see a doctor."
-      }
-    ]
+  "proof": {
+    "reg": "WA contractor registration ONARER*748K8",
+    "check": "Look it up at L&I",
+    "iicrc": "IICRC-certified technicians",
+    "founded": "Founded in Vancouver, WA in 2026"
   },
-  "services": {
-    "title": "What we do",
-    "items": [
-      {
-        "slug": "water-damage",
-        "title": "Water damage",
-        "text": "Burst pipes, flooded basements, leaking water heaters, sewage backups. We get the water out, dry the walls and floors, and take readings every day until it's actually dry."
-      },
-      {
-        "slug": "fire-damage",
-        "title": "Fire and smoke",
-        "text": "Board-up and roof tarp the same night. Then the soot, the smell, and the water the fire department left behind."
-      },
-      {
-        "slug": "mold-removal",
-        "title": "Mold",
-        "text": "We find where the moisture is coming from, seal off the area, and remove the mold to the IICRC S520 standard."
-      },
-      {
-        "slug": "storm-damage",
-        "title": "Storm damage",
-        "text": "A tree on the roof, a broken window, water coming in after wind or ice. We cover it up, dry it out and fix it."
-      },
-      {
-        "slug": "remodeling",
-        "title": "Rebuild and remodel",
-        "text": "Drywall, floors, cabinets, paint. After a claim, or a kitchen or bathroom when nothing is broken at all."
-      }
+  "rebuild": {
+    "title": "Rebuilding after a claim, or remodeling a kitchen or bath?",
+    "text": "The same crew that dries your house puts it back together. We also build kitchens and bathrooms when nothing is broken.",
+    "link": "See the rooms we've built"
+  },
+  "call": {
+    "title": "What happens when you call",
+    "paragraphs": [
+      "We ask what happened, where, and whether anyone is hurt or the power is on near water. Then we tell you who's coming and roughly when.",
+      "On the first visit we find where the water went with moisture meters and a thermal camera, photograph every room, and stop the damage: pull out the water, board up, tarp the roof or seal off the mold.",
+      "Before we leave that day you'll know what's wet, what we're taking out and why. Then we dry, check the readings every visit, and tell you when it's actually dry.",
+      "After that, the same crew rebuilds. At the end we walk through it with you."
     ]
   },
   "work": {
-    "title": "Some rooms we've finished",
+    "title": "Rooms we've built",
     "text": "Our own jobs, photographed the day we handed them back.",
     "remodel": "More of our work"
-  },
-  "process": {
-    "title": "What happens after you call",
-    "steps": [
-      {
-        "title": "You talk to a person,",
-        "text": "not a menu. We ask what happened and where, and tell you when we'll be there."
-      },
-      {
-        "title": "We look at everything",
-        "text": "with a thermal camera and moisture meters, and photograph it all."
-      },
-      {
-        "title": "We stop the damage:",
-        "text": "pull out the water, board up, tarp the roof, or seal off the mold."
-      },
-      {
-        "title": "We dry and clean.",
-        "text": "Drying usually takes three to five days. We check the readings every day."
-      },
-      {
-        "title": "We rebuild it.",
-        "text": "Same crew. At the end we walk through it with you."
-      }
-    ]
   },
   "insurance": {
     "title": "If it's an insurance claim",
     "paragraphs": [
-      "Most of our jobs are. Adjusters write estimates in Xactimate, and so do we, so the numbers can be checked line by line.",
-      "We photograph everything, take moisture readings every day, and send all of it to your adjuster. We work with your insurance company on covered repairs and bill them directly. Your deductible is set by your policy."
+      "We work with your insurance company on covered repairs and bill them directly. Your deductible is set by your policy.",
+      "We send your adjuster what they need: photos, daily moisture readings and a line-by-line scope in Xactimate, the same software they use.",
+      "You choose your contractor. Your insurer can suggest one, but it's your house and your call."
     ],
     "send": "Text us the insurer's estimate",
     "sendNote": "Got one already? Send it to us before you sign anything.",
@@ -156,11 +58,11 @@
   "faqs": [
     {
       "q": "Can I just call?",
-      "a": "Yes. A person answers 24/7 at {phone}. Calls and texts go to the same number."
+      "a": "Yes. Call {phone}. Calls and texts go to the same number."
     },
     {
-      "q": "How fast can you get here?",
-      "a": "Our on-site target is 60 minutes anywhere in the Portland metro, 24/7. For severe emergencies we send the closest available crew right away."
+      "q": "How long will the fans run?",
+      "a": "Usually several days. We check the readings every visit and tell you when it's dry, not before."
     },
     {
       "q": "Do you work with my insurance?",
@@ -180,7 +82,7 @@
     }
   ],
   "final": {
-    "title": "Call any time.",
-    "text": "Nights, weekends and holidays too. Calls and texts go to the same phone."
+    "title": "Call us",
+    "text": "Calls and texts go to the same phone."
   }
 }

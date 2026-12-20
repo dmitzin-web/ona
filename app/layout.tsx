@@ -11,7 +11,8 @@ import { site } from "@/lib/site";
 import { chrome } from "@/lib/chrome";
 import seoSettings from "@/content/seo.json";
 import { localBusinessJsonLd, websiteJsonLd } from "@/lib/jsonld";
-import { satoshi } from "./fonts";
+import { satoshi, barlowCondensed } from "./fonts";
+import { MobileBar } from "@/components/MobileBar";
 import "./globals.css";
 
 // Default title, title pattern, category and the skip link are in
@@ -78,7 +79,7 @@ export const viewport: Viewport = {
   // Mobile browser chrome. Was the old charcoal ground; the page now
   // opens with the deep-teal status strip, so this continues it upward
   // instead of putting a black bar above a white site.
-  themeColor: "#073b3a",
+  themeColor: "#0f2340",
   width: "device-width",
   initialScale: 1,
 };
@@ -89,7 +90,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en-US" className={satoshi.variable}>
+    <html lang="en-US" className={`${satoshi.variable} ${barlowCondensed.variable}`}>
       <body className="min-h-screen bg-charcoal font-sans text-ivory antialiased">
         {/* The site's colours and corner rounding, chosen in the admin
             (/admin → Appearance), as overrides of the defaults in
@@ -123,6 +124,7 @@ export default function RootLayout({
         <div data-chrome="foot" className="contents">
           <Footer />
         </div>
+        <MobileBar />
         <AskOna />
         <EditThisPage />
         <Analytics />

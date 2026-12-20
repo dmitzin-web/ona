@@ -1,3 +1,4 @@
+import { Barlow_Condensed } from "next/font/google";
 import localFont from "next/font/local";
 
 export const satoshi = localFont({
@@ -24,4 +25,16 @@ export const satoshi = localFont({
     "Roboto",
     "sans-serif",
   ],
+});
+
+// The display face since Dec 2026: a condensed grotesk in the spirit of
+// truck-door and sign lettering, for H1/H2 and the phone number only.
+// Satoshi stays for everything else. next/font downloads it at build time
+// and serves it from this site, so the CSP's font-src 'self' still holds.
+
+export const barlowCondensed = Barlow_Condensed({
+  weight: ["600", "700", "800"],
+  subsets: ["latin"],
+  variable: "--font-barlow-condensed",
+  display: "swap",
 });

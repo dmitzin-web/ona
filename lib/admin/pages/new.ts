@@ -3,9 +3,7 @@ import type { Field } from "../schema";
 import type { SectionDef } from "../sections";
 import content from "@/content/pages/new.json";
 
-// /new — the one-screen homepage being trialled next to the current one:
-// "A person answers.", one tappable sentence ("My kitchen is flooded."),
-// Call and Text a photo. The form is derived from the shape of
+// The homepage (app/page.tsx). The form is derived from the shape of
 // content/pages/new.json: every string becomes a text box, every list of
 // strings a list, every list of objects a repeatable group. Add a key to the
 // JSON and read it in the page, and it is editable.
@@ -32,7 +30,7 @@ export const NEW_HOME: SectionDef = {
   id: "new",
   label: "Homepage",
   file: "content/pages/new.json",
-  description: `The homepage (onarestore.com): one screen with a person-answers headline, a sentence the visitor can change (places × states, each state with its result line), Call and Text a photo; then the next five minutes, the insurer's estimate, the deductible and short answers (also sent to Google as FAQ data). ${PLACEHOLDERS}`,
+  description: `The homepage (onarestore.com): the first screen (what we do, Call, Text a photo, the WA registration), the rebuild & remodel door, what happens when you call, our rooms, insurance, where we work, questions (also sent to Google as FAQ data) and the closing number. Only write what is true and can be shown — no response times, counts or reviews we don't have. ${PLACEHOLDERS}`,
   kind: "single",
   schema: fieldsOf(content as unknown as Record<string, unknown>),
 };

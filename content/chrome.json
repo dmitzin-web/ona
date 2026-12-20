@@ -29,6 +29,12 @@
     "navAriaLabel": "Primary",
     "mobileNavAriaLabel": "Mobile primary"
   },
+  "mobileBar": {
+    "call": "Call",
+    "text": "Text a photo",
+    "textBody": "Hi Ona, here's a photo of the damage:",
+    "project": "Start a project"
+  },
   "breadcrumbs": {
     "ariaLabel": "Breadcrumb"
   },
