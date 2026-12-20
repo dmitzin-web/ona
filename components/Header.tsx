@@ -50,11 +50,14 @@ const t = chrome.header;
 // read larger; Contact is one tap away in the drawer, in the footer, and
 // as the two buttons sitting immediately to the right of this list.
 const nav: NavItem[] = [
-  // Owner's call (Nov 2026): the bar says what we do — Restoration and
-  // Remodeling — and nothing else. Mold lives under Restoration; How we
-  // work, Notes and Contact are in the footer.
-  { href: "/services", label: t.nav.restoration, sub: RESTORE_SUB },
+  // Owner's call (Dec 2026, replacing November's two-item bar): the bar
+  // names the problems people actually have — water, fire, mold, storm —
+  // then the rebuild and who we are. Names come from Services (shortName).
+  // The drawer on phones keeps "Restoration" (all services) and Contact.
+  ...RESTORE_SUB,
   { href: "/services/remodeling", label: t.nav.remodeling },
+  { href: "/about", label: t.nav.about },
+  { href: "/services", label: t.nav.restoration, mobileOnly: true },
   { href: "/contact", label: t.nav.contact, mobileOnly: true },
 ];
 // "Ask AI" used to be the seventh item here. It is now only the floating
@@ -100,18 +103,11 @@ export function Header() {
     if (mobileMenuRef.current) mobileMenuRef.current.open = false;
   }
 
-  // Active-nav matching. Mold and Remodeling live under /services/* but
-  // are their own top-level pillars, so the "/services" (Restoration) item
-  // must NOT light up on those sub-paths — otherwise two items highlight.
+  // Active-nav matching. Each service is its own item now; "/services"
+  // (Restoration, in the phone drawer only) lights up on that page alone,
+  // so two items never highlight at once.
   function isActive(href: string) {
-    if (href === "/services") {
-      return (
-        pathname === "/services" ||
-        (pathname.startsWith("/services/") &&
-          !pathname.startsWith("/services/mold-removal") &&
-          !pathname.startsWith("/services/remodeling"))
-      );
-    }
+    if (href === "/services") return pathname === "/services";
     return pathname === href || pathname.startsWith(`${href}/`);
   }
 
@@ -159,8 +155,8 @@ export function Header() {
             Active state moves from opacity to weight plus a rule. An
             opacity difference between 85% and 100% is not a state a
             reader can see; a underline is. */}
-        <nav aria-label={t.navAriaLabel} className="hidden lg:block">
-          <ul className="flex items-center gap-8 text-[15px] font-bold text-ivory">
+        <nav aria-label={t.navAriaLabel} className="hidden xl:block">
+          <ul className="flex items-center gap-6 whitespace-nowrap text-[15px] font-bold text-ivory">
             {nav.map((item, i) => {
               if (item.mobileOnly) return null;
               const active = isActive(item.href);
@@ -243,7 +239,7 @@ export function Header() {
           )}
 
           {/* Mobile burger */}
-          <details ref={mobileMenuRef} className="group relative lg:hidden">
+          <details ref={mobileMenuRef} className="group relative xl:hidden">
             <summary
               aria-label={t.menuButton}
               aria-controls="mobile-nav"

@@ -272,7 +272,14 @@ Washington contractor rules and FTC substantiation. Each has bitten before.
   navy surface. Renaming them would touch ~1100 classes for no gain — don't.
 - Coral (`coral`) fills are for calls to act. Navy (`brand`) is a
   full-bleed surface. No opacity masks on ink — use `warm-gray`.
-- Satoshi for everything; `.eyebrow` is Satoshi bold small caps.
+- Satoshi for everything, headings in its heaviest weights — it matches
+  the geometric wordmark. The one exception is the phone number, set in
+  Barlow Condensed (`font-cond`, app/fonts.ts) like sign lettering;
+  condensed caps headings were tried and fought the thin logo. `.eyebrow`
+  is Satoshi bold small caps.
+- A fixed Call / Text bar sits at the bottom on phones and tablets
+  (`components/MobileBar.tsx`); globals.css pads the body for it. Anything
+  fixed to the bottom of the screen must sit above it.
 - Logo (`components/Logo.tsx`): the wordmark is **ONA in capitals with a
   chevron as the letter A** — per the brand book. It only works in caps.
   Running copy, titles and metadata say "Ona Restoration" (pronounced

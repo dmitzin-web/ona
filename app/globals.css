@@ -129,7 +129,9 @@
   /* Re-measured after the wordmark was rebuilt to the brand book (caps
      with the chevron A). Values have moved twice now — measure, do not
      estimate: header height + the 32.5px status strip. */
-  --chrome-h: 99px;
+  /* Dec 2026, after the header went white with bigger, bolder buttons:
+     measured 101.5px at 375px and 112px at 900px and 1280px. */
+  --chrome-h: 102px;
 }
 @media (min-width: 768px) {
   :root {
@@ -138,7 +140,7 @@
        height — not the wordmark and not the nav, which is display:none
        everywhere the drawer exists. Its type went 13px → 14px with the
        nav, which is the 1.5px that put this at 109 rather than 107. */
-    --chrome-h: 109px;
+    --chrome-h: 112px;
   }
 }
 

@@ -12,13 +12,14 @@ import content from "@/content/pages/new.json";
 
 // The homepage, December 2026, after the design research in
 // reports/ ("documentary local contractor"): the first screen reads like
-// the door of a work truck — what we do, the phone number, the state
-// registration — in a condensed display face; then a second, quieter door
+// the door of a work truck — what we do, the phone number (in the
+// condensed sign face), the state registration; then a second, quieter door
 // for rebuild and remodel; what happens when you call, in plain prose;
 // our own rooms; insurance in the approved words; where we go; questions.
 // No stock photos, no reviews we don't have, no counts or response times
 // we can't back up, and no row of identical icon cards. Section shapes
-// differ on purpose. Every word is in content/pages/new.json.
+// differ on purpose; they are divided by heavy rules like a printed
+// leaflet, not by coloured bands. Every word is in content/pages/new.json.
 const t = fillPlaceholdersDeep(content);
 
 export const metadata: Metadata = buildMetadata({
@@ -39,7 +40,10 @@ const OR = areaProfiles.filter((a) => a.region !== "WA");
 
 const sms = (body: string) => `sms:${site.phone}?&body=${encodeURIComponent(`${body} `)}`;
 const wrap = "mx-auto w-full max-w-[1200px] px-5 lg:px-10";
-const h2 = "font-cond text-[clamp(38px,4.8vw,62px)] font-bold uppercase leading-[0.95] tracking-[0.005em]";
+const h2 = "text-[clamp(30px,3.4vw,44px)] font-black leading-[1.05] tracking-[-0.025em]";
+// Each section opens with a heavy rule, like a printed leaflet, instead of
+// alternating coloured bands.
+const sect = "border-t-[3px] border-ivory pt-8 lg:pt-10";
 const LNI = "https://secure.lni.wa.gov/verify/";
 
 export default function HomePage() {
@@ -50,7 +54,7 @@ export default function HomePage() {
         <div className={`${wrap} pt-12 lg:pt-16`}>
           <div className="grid gap-10 lg:grid-cols-[1.35fr_1fr] lg:items-end lg:gap-16">
             <div className="min-w-0">
-              <h1 className="font-cond text-[clamp(60px,9vw,128px)] font-extrabold uppercase leading-[0.86] tracking-[0.002em]">{t.hero.title}</h1>
+              <h1 className="text-[clamp(48px,6.6vw,92px)] font-black leading-[0.98] tracking-[-0.04em]">{t.hero.title}</h1>
               <p className="mt-6 max-w-[34ch] text-[20px] font-medium leading-snug text-white">{t.hero.sub}</p>
             </div>
             <div id="hero-actions" className="min-w-0 lg:pb-2">
@@ -94,21 +98,21 @@ export default function HomePage() {
       </section>
 
       {/* ── what happens when you call: prose, not numbered tiles ── */}
-      <section className="border-y border-line bg-charcoal-soft py-16 lg:py-24">
-        <div className={`${wrap} grid gap-8 lg:grid-cols-[1fr_1.4fr] lg:gap-20`}>
+      <section className="pb-16 lg:pb-24">
+        <div className={`${wrap}`}><div className={`${sect} grid gap-8 lg:grid-cols-[1fr_1.4fr] lg:gap-20`}>
           <h2 className={h2}>{t.call.title}</h2>
           <div className="max-w-[62ch]">
             {t.call.paragraphs.map((p, i) => (
               <p key={p} className={`text-[19px] leading-relaxed ${i === 0 ? "" : "mt-5"} ${i === 0 ? "font-bold" : "text-warm-gray"}`}>{p}</p>
             ))}
           </div>
-        </div>
+        </div></div>
       </section>
 
       {/* ── our rooms: one large, two stacked ── */}
-      <section className="py-16 lg:py-24">
+      <section className="pb-16 lg:pb-24">
         <div className={wrap}>
-          <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
+          <div className={`${sect} flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2`}>
             <h2 className={h2}>{t.work.title}</h2>
             <p className="text-[17px] text-warm-gray">{t.work.text}</p>
           </div>
@@ -137,22 +141,22 @@ export default function HomePage() {
       </section>
 
       {/* ── insurance ── */}
-      <section id="insurance" className="bg-brand py-16 text-charcoal lg:py-24">
-        <div className={`${wrap} grid gap-8 lg:grid-cols-[1fr_1.4fr] lg:gap-20`}>
+      <section id="insurance" className="pb-16 lg:pb-24">
+        <div className={wrap}><div className={`${sect} grid gap-8 lg:grid-cols-[1fr_1.4fr] lg:gap-20`}>
           <h2 className={h2}>{t.insurance.title}</h2>
           <div className="max-w-[62ch]">
             {t.insurance.paragraphs.map((p, i) => (
-              <p key={p} className={`text-[19px] leading-relaxed ${i === 0 ? "font-bold text-white" : "mt-5 text-warm-gray-deep"}`}>{p}</p>
+              <p key={p} className={`text-[19px] leading-relaxed ${i === 0 ? "font-bold" : "mt-5 text-warm-gray"}`}>{p}</p>
             ))}
             <a href={sms(t.insurance.smsBody)} className="mt-8 inline-flex items-center rounded-[4px] bg-coral px-6 py-4 text-[17px] font-bold text-white transition hover:bg-coral-deep">{t.insurance.send}</a>
-            <p className="mt-3 text-[15px] text-warm-gray-deep">{t.insurance.sendNote}</p>
+            <p className="mt-3 text-[15px] text-warm-gray">{t.insurance.sendNote}</p>
           </div>
-        </div>
+        </div></div>
       </section>
 
       {/* ── where ── */}
-      <section id="areas" className="py-16 lg:py-20">
-        <div className={`${wrap} grid gap-8 lg:grid-cols-[1fr_1.4fr] lg:gap-20`}>
+      <section id="areas" className="pb-16 lg:pb-24">
+        <div className={wrap}><div className={`${sect} grid gap-8 lg:grid-cols-[1fr_1.4fr] lg:gap-20`}>
           <h2 className={h2}>{t.areas.title}</h2>
           <div className="grid gap-5 text-[19px]">
             {[[t.areas.wa, WA], [t.areas.or, OR]].map(([label, list]) => (
@@ -168,14 +172,14 @@ export default function HomePage() {
             ))}
             <p className="text-warm-gray">{t.areas.other}</p>
           </div>
-        </div>
+        </div></div>
       </section>
 
       {/* ── questions (also FAQPage structured data) ── */}
-      <section className="border-t border-line py-16 lg:py-20">
-        <div className={`${wrap} grid gap-8 lg:grid-cols-[1fr_1.4fr] lg:gap-20`}>
+      <section className="pb-16 lg:pb-24">
+        <div className={wrap}><div className={`${sect} grid gap-8 lg:grid-cols-[1fr_1.4fr] lg:gap-20`}>
           <h2 className={h2}>{t.faqTitle}</h2>
-          <div className="border-t border-line">
+          <div>
             {t.faqs.map((f) => (
               <details key={f.q} className="group border-b border-line">
                 <summary className="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 text-[19px] font-bold [&::-webkit-details-marker]:hidden">
@@ -186,7 +190,7 @@ export default function HomePage() {
               </details>
             ))}
           </div>
-        </div>
+        </div></div>
       </section>
       <JsonLd data={faqJsonLd(t.faqs)} />
 
