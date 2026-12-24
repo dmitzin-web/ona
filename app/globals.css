@@ -77,6 +77,11 @@
   --color-coral-deep: var(--ona-action-deep, #b33221); /* hover */
   --color-coral-bright: #ff6a13; /* live/emergency indicator only */
 
+  /* Lamp — the light in the homepage's window. Call buttons that sit on
+     navy or on the night photo, always with dark type (ink on it: 9:1). */
+  --color-lamp: #ffb765;
+  --color-lamp-soft: #ffc98a; /* hover */
+
   /* Accent. Gold is gone. The name stays because it is used in 91 places and
      renaming it would touch every file for no visual gain — read it
      as "the accent". It is now teal: 5.4:1 on white, 5.1:1 on mist.
@@ -268,4 +273,10 @@ body:has(.ona-admin) > footer {
   body:has([data-mobile-bar]) {
     padding-bottom: calc(73px + env(safe-area-inset-bottom));
   }
+}
+
+/* While the homepage's night photo is under the header, the strip above it
+   goes clear too (Header sets data-over). */
+[data-chrome="top"]:has(header[data-over]) .promo-strip {
+  background: transparent;
 }

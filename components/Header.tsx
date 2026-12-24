@@ -74,11 +74,10 @@ export function Header() {
   const pathname = usePathname() ?? "/";
   const mobileMenuRef = useRef<HTMLDetailsElement>(null);
 
-  // On the homepage the first screen has its own big Call / Text buttons;
-  // while they are on screen the header's copies step aside, so the first
-  // screen shows two actions, not four. Starts true on "/" so server and
-  // browser render the same thing.
-  const [heroCtas, setHeroCtas] = useState(pathname === "/");
+  // On the homepage the bar lies clear over the night photo (RainFilm) and
+  // turns white once that has scrolled away. Starts true on "/" so server
+  // and browser render the same thing.
+  const [overFilm, setOverFilm] = useState(pathname === "/");
   // Desktop only: the bar tightens once the page has scrolled.
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
@@ -88,11 +87,12 @@ export function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
   useEffect(() => {
-    const el = pathname === "/" ? document.getElementById("hero-actions") : null;
-    if (!el || !("IntersectionObserver" in window)) { setHeroCtas(false); return; }
-    const io = new IntersectionObserver(([e]) => setHeroCtas(e.isIntersecting), { rootMargin: "-80px 0px 0px 0px" });
-    io.observe(el);
-    return () => io.disconnect();
+    const film = pathname === "/" ? document.getElementById("film") : null;
+    if (!film) { setOverFilm(false); return; }
+    const onScroll = () => setOverFilm(film.getBoundingClientRect().bottom > 90);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, [pathname]);
 
   // Close the mobile drawer after a selection. The drawer is a native
@@ -115,8 +115,8 @@ export function Header() {
   // the remodel prospect is browsing calmly and will meet "Start a
   // project" on the remodeling pages; the water-at-2am visitor will not
   // go looking.
-  // The header is the same white bar on every page, the homepage included.
-  const onHome = pathname === "/";
+  // Everywhere else the header is the same white bar.
+  const over = pathname === "/" && overFilm;
   const isRemodel =
     pathname.startsWith("/services/remodeling") ||
     pathname.startsWith("/start-project");
@@ -136,12 +136,12 @@ export function Header() {
     // The shadow is the one on the site: a sticky bar is a genuine
     // physical layer above the scrolling page, which is the only case
     // the design brief allows a shadow for.
-    <header className="border-b border-line bg-charcoal shadow-[0_10px_30px_-26px_rgba(15,35,64,0.65)]">
+    <header data-over={over || undefined} className={`border-b ${over ? "border-transparent text-white" : "border-line bg-charcoal shadow-[0_10px_30px_-26px_rgba(15,35,64,0.65)]"}`}>
       {/* Tighter on phones. The strip and the bar are both pinned now, so
           every pixel here is permanently subtracted from the viewport. */}
-      <div className={`mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-3 transition-[padding] duration-200 md:py-4 lg:px-10 ${scrolled ? "lg:py-2" : ""}`}>
-        <span className={`origin-left transition-transform duration-200 ${scrolled ? "lg:scale-[0.86]" : ""}`}>
-          <Logo variant="horizontal" tone="light" />
+      <div className={`mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-3 transition-[padding] duration-200 md:py-4 lg:px-10 ${scrolled && !over ? "lg:py-2" : ""}`}>
+        <span className={`origin-left transition-transform duration-200 ${scrolled && !over ? "lg:scale-[0.86]" : ""}`}>
+          <Logo variant="horizontal" tone={over ? "dark" : "light"} />
         </span>
 
         {/* Desktop nav. Was 14px / weight 400 / text-ivory/85, which was
@@ -156,7 +156,7 @@ export function Header() {
             opacity difference between 85% and 100% is not a state a
             reader can see; a underline is. */}
         <nav aria-label={t.navAriaLabel} className="hidden xl:block">
-          <ul className="flex items-center gap-6 whitespace-nowrap text-[15px] font-bold text-ivory">
+          <ul className={`flex items-center gap-6 whitespace-nowrap text-[15px] font-bold ${over ? "text-white" : "text-ivory"}`}>
             {nav.map((item, i) => {
               if (item.mobileOnly) return null;
               const active = isActive(item.href);
@@ -165,7 +165,7 @@ export function Header() {
                   <Link
                     href={item.href}
                     aria-current={active ? "page" : undefined}
-                    className={`underline-offset-[7px] transition hover:text-teal ${
+                    className={`underline-offset-[7px] transition ${over ? "hover:underline" : "hover:text-teal"} ${
                       active
                         ? "text-teal underline decoration-teal decoration-2"
                         : ""
@@ -204,14 +204,14 @@ export function Header() {
           <a
             href={`tel:${site.phone}`}
             aria-label={t.callAriaLabel}
-            className={`inline-flex items-center gap-2 rounded-[2px] bg-coral px-4 py-2.5 text-[15px] font-bold text-white transition hover:brightness-90 md:px-5 ${onHome && heroCtas ? "pointer-events-none invisible opacity-0" : "opacity-100"}`}
+            className={`inline-flex items-center gap-2 rounded-[2px] py-2.5 font-bold text-white transition ${over ? "whitespace-nowrap px-2 text-[17px] underline-offset-[7px] hover:underline" : "bg-coral px-4 text-[15px] hover:brightness-90 md:px-5"}`}
           >
             <span
               aria-hidden="true"
-              className="ona-pulse h-1.5 w-1.5 flex-none rounded-full bg-white/90"
+              className={over ? "hidden" : "ona-pulse h-1.5 w-1.5 flex-none rounded-full bg-white/90"}
             />
-            <span className="md:hidden">{t.callShort}</span>
-            <span className="hidden md:inline">{site.phoneDisplay}</span>
+            <span className={over ? "hidden" : "md:hidden"}>{t.callShort}</span>
+            <span className={over ? "" : "hidden md:inline"}>{site.phoneDisplay}</span>
           </a>
           {/* Two customer states, two second actions. Someone whose
               ceiling is coming down does not want to "start a project" —
@@ -225,14 +225,14 @@ export function Header() {
           {isRemodel ? (
             <Link
               href="/start-project"
-              className={`hidden rounded-[2px] border-2 px-5 py-2.5 text-[14px] font-bold transition sm:inline-flex border-ivory text-ivory hover:bg-brand hover:text-charcoal ${onHome && heroCtas ? "pointer-events-none invisible opacity-0" : "opacity-100"}`}
+              className={`hidden rounded-[2px] border-2 px-5 py-2.5 text-[14px] font-bold transition border-ivory text-ivory hover:bg-brand hover:text-charcoal ${over ? "" : "sm:inline-flex"}`}
             >
               {t.startProject}
             </Link>
           ) : (
             <a
               href={PHOTO_SMS}
-              className={`hidden rounded-[2px] border-2 px-5 py-2.5 text-[14px] font-bold transition sm:inline-flex border-ivory text-ivory hover:bg-brand hover:text-charcoal ${onHome && heroCtas ? "pointer-events-none invisible opacity-0" : "opacity-100"}`}
+              className={`hidden rounded-[2px] border-2 px-5 py-2.5 text-[14px] font-bold transition border-ivory text-ivory hover:bg-brand hover:text-charcoal ${over ? "" : "sm:inline-flex"}`}
             >
               {t.sendPhotos}
             </a>
@@ -243,7 +243,7 @@ export function Header() {
             <summary
               aria-label={t.menuButton}
               aria-controls="mobile-nav"
-              className={`inline-flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-full border transition [&::-webkit-details-marker]:hidden border-line text-ivory hover:border-ivory/45`}
+              className={`inline-flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-full border transition [&::-webkit-details-marker]:hidden ${over ? "border-white/50 text-white" : "border-line text-ivory hover:border-ivory/45"}`}
             >
               <span className="sr-only">{t.menuButtonText}</span>
               <span aria-hidden="true" className="relative block h-3 w-5">

@@ -266,13 +266,21 @@ Washington contractor rules and FTC substantiation. Each has bitten before.
   (Call fills, white type) #cc4a08, `coral-bright` #ff6a13 for marks on
   navy, radius 4 (overrides every `rounded-[2px]`). Headings are bold —
   thin light headings and mono labels read as an engineering office.
+- **Homepage = the rainy window** (`components/home/RainFilm.tsx`, owner's
+  choice Dec 2026 after tidier layouts had "no soul"): our own kitchen seen
+  at night through wet glass; the scroll tells the job in exactly three
+  steps (`story` in new.json) while the rain stops and day comes. WebGL over
+  a plain photo, with fallbacks for no WebGL and reduced motion. Headings on
+  this page are Young Serif (`app/font-serif.ts`); `lamp` (#ffb765, dark
+  type) is the Call fill on navy and on the photo. The header lies clear over
+  the film (`data-over`). No card grids or icon rows here.
 - Token names are from older palettes; read by role:
   `ivory` = ink, `charcoal` = ground (#fff), `charcoal-soft` = band,
   `teal`/`gold` = the accent (now orange), `coral` = Call, `brand` = the
   navy surface. Renaming them would touch ~1100 classes for no gain — don't.
 - Coral (`coral`) fills are for calls to act. Navy (`brand`) is a
   full-bleed surface. No opacity masks on ink — use `warm-gray`.
-- Satoshi for everything, headings in its heaviest weights — it matches
+- Satoshi for everything except the homepage's headings, headings in its heaviest weights — it matches
   the geometric wordmark. The one exception is the phone number, set in
   Barlow Condensed (`font-cond`, app/fonts.ts) like sign lettering;
   condensed caps headings were tried and fought the thin logo. `.eyebrow`

@@ -27,7 +27,7 @@ export function MobileBar() {
       className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-brand px-2 pt-2 pb-[calc(8px+env(safe-area-inset-bottom))] lg:hidden"
     >
       <div className="flex gap-2">
-        <a href={`tel:${site.phone}`} className="flex h-14 flex-[65] items-center justify-center gap-2 rounded-[4px] bg-coral px-3 text-white">
+        <a href={`tel:${site.phone}`} className="flex h-14 flex-[65] items-center justify-center gap-2 rounded-[4px] bg-lamp px-3 text-[#1d1305]">
           <span className="text-[16px] font-bold">{t.call}</span>
           <span className="whitespace-nowrap font-cond text-[24px] font-bold leading-none tracking-[0.01em]">{site.phoneDisplay}</span>
         </a>
