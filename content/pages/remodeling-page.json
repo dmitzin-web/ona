@@ -1,0 +1,66 @@
+{
+  "hero": {
+    "title": "Kitchen and bath remodeling, drawn first.",
+    "text": "We turned a kitchen we built back into a drawing. Yours can go the other way. Vancouver, WA and the Portland area.",
+    "photo": "Text us a photo of the room",
+    "smsBody": "Hi Ona, here's the room we want to change:",
+    "hint1": "Rub the drawing.",
+    "hint2": "The finished kitchen is under it."
+  },
+  "story": [
+    {
+      "title": "First we come and look.",
+      "text": "We measure, and you tell us what drives you crazy about the room. You get an honest budget range before anyone draws anything."
+    },
+    {
+      "title": "Then you get it on paper.",
+      "text": "Drawings, finishes and fixtures picked, and a fixed scope in writing. All of it before we take out a single cabinet."
+    },
+    {
+      "title": "Then we build it.",
+      "text": "You get photos every week. At the end we walk through it together and write down whatever still bothers you."
+    }
+  ],
+  "rooms": {
+    "title": "Rooms we've built",
+    "text": "Some of these are two views of the same house."
+  },
+  "walls": {
+    "title": "We know what a bad wall looks like inside.",
+    "paragraphs": [
+      "We're also the people you call for water, fire and mold. So we know what can turn up when a shower comes out: rotten sills, headers that are too small, shutoffs that don't shut.",
+      "We look for that before we price your kitchen, not after the new cabinets are standing in your garage."
+    ]
+  },
+  "what": {
+    "title": "What we take on",
+    "items": [
+      "Kitchens",
+      "Bathrooms",
+      "Laundry rooms",
+      "Whole houses",
+      "Basements and attics",
+      "ADUs and garage conversions",
+      "Additions",
+      "Built-ins and trim"
+    ],
+    "text": "For additions and structural changes we work with licensed architects and engineers, and we handle the permits."
+  },
+  "steps": {
+    "title": "How a remodel goes"
+  },
+  "claim": {
+    "title": "Insurance already fixing that room?",
+    "text": "That's a good time to upgrade it. Your insurer pays to put back what you had, and you pay the difference for what you'd like instead. We keep the two on separate lines, so you can see which is which.",
+    "link": "Mold or water behind it? Read this first"
+  },
+  "faqTitle": "Questions about remodeling",
+  "towns": {
+    "before": "We remodel in",
+    "other": "Somewhere else nearby? Ask."
+  },
+  "final": {
+    "title": "Send us a picture of the room you'd change.",
+    "text": "Tell us the one thing about it that bugs you most. That's a good place to start."
+  }
+}

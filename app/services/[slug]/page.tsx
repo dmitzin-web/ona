@@ -10,10 +10,10 @@ import {
   serviceIcons,
 } from "@/components/icons/ServiceIcons";
 import { EmailLink, PhoneLink } from "@/components/contact/ContactLinks";
-import { RemodelingGallery } from "@/components/RemodelingGallery";
-import { MoldSections } from "@/components/services/MoldSections";
+import { MoldPage } from "@/components/services/MoldPage";
+import { RemodelingPage } from "@/components/services/RemodelingPage";
 import { ServiceCardCompact } from "@/components/ServiceCardCompact";
-import { findService, services, type Service } from "@/lib/services";
+import { findService, MOLD_SLUG, REMODELING_SLUG, services, type Service } from "@/lib/services";
 import { areaProfiles } from "@/lib/areas";
 import { buildMetadata } from "@/lib/seo";
 import {
@@ -70,11 +70,32 @@ export default async function ServicePage(
 
   const t = copy(service);
   const Icon = serviceIcons[service.slug as keyof typeof serviceIcons];
-  // Mold is a co-equal business line and gets a dedicated, premium content
-  // block in place of the generic hero/intro/body/process/signs. All the
-  // shared scaffolding below (breadcrumbs, FAQ, city pages, related, CTA,
-  // JSON-LD) still applies.
-  const isMold = service.slug === "mold-removal";
+
+  const jsonLd = (
+    <JsonLd
+      data={[
+        breadcrumbJsonLd([
+          { name: t.breadcrumbs.home, url: "/" },
+          { name: t.breadcrumbs.services, url: "/services" },
+          { name: service.shortName, url: `/services/${service.slug}` },
+        ]),
+        serviceJsonLd(service.slug)!,
+        serviceProcessHowToJsonLd(service.slug)!,
+        faqJsonLd(service.faqs),
+      ]}
+    />
+  );
+
+  // Mold and remodeling are the two lines the company leads with; each has a
+  // page of its own. The template below is for the other three.
+  if (service.slug === MOLD_SLUG || service.slug === REMODELING_SLUG) {
+    return (
+      <>
+        {service.slug === MOLD_SLUG ? <MoldPage service={service} /> : <RemodelingPage service={service} />}
+        {jsonLd}
+      </>
+    );
+  }
 
   return (
     <>
@@ -88,7 +109,6 @@ export default async function ServicePage(
           ]}
         />
 
-        {!isMold && (
         <section className="text-ivory">
           <div className="mx-auto max-w-7xl px-6 pb-20 pt-12 lg:px-10 lg:pb-28 lg:pt-16">
             <div className="grid gap-12 lg:grid-cols-12">
@@ -123,13 +143,8 @@ export default async function ServicePage(
             </div>
           </div>
         </section>
-        )}
       </div>
 
-      {isMold && <MoldSections service={service} />}
-
-      {!isMold && (
-        <>
       {/* Intro */}
       <section className="bg-charcoal">
         <div className="mx-auto max-w-4xl px-6 py-24 lg:px-10">
@@ -218,15 +233,6 @@ export default async function ServicePage(
           </div>
         </div>
       </section>
-        </>
-      )}
-
-      {/* Remodeling-specific style-reference gallery. Only renders on
-          /services/remodeling because restoration services don't use a
-          style gallery (they're emergency, not aesthetic). When real
-          project photography arrives, swap the references in the
-          RemodelingGallery component for real photos. */}
-      {service.slug === "remodeling" && <RemodelingGallery />}
 
       <FAQ items={service.faqs} title={t.faq.title} />
 
@@ -322,18 +328,7 @@ export default async function ServicePage(
 
       <CTA title={t.cta.title} subtitle={t.cta.subtitle} />
 
-      <JsonLd
-        data={[
-          breadcrumbJsonLd([
-            { name: t.breadcrumbs.home, url: "/" },
-            { name: t.breadcrumbs.services, url: "/services" },
-            { name: service.shortName, url: `/services/${service.slug}` },
-          ]),
-          serviceJsonLd(service.slug)!,
-          serviceProcessHowToJsonLd(service.slug)!,
-          faqJsonLd(service.faqs),
-        ]}
-      />
+      {jsonLd}
     </>
   );
 }

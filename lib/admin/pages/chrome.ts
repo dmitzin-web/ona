@@ -68,12 +68,6 @@ export const CHROME: SectionDef = {
       { kind: "text", key: "eyebrow", label: "Label", required: true },
       { kind: "text", key: "title", label: "Heading", required: true },
     ] },
-    { kind: "object", key: "remodelingGallery", label: "Photo gallery on the Remodeling page", hint: "The photos and their captions are in Remodeling gallery. Say only what the photos show: no project counts, sizes, timelines, budgets, places or clients — several photos are two views of one room.", fields: [
-      { kind: "text", key: "eyebrow", label: "Label", required: true },
-      { kind: "text", key: "title", label: "Heading", required: true },
-      { kind: "textarea", key: "intro", label: "Paragraph", required: true, rows: 3 },
-      { kind: "text", key: "linkText", label: "Link beside the heading", required: true },
-    ] },
     { kind: "object", key: "faq", label: "FAQ block", hint: "The questions belong to each page; most pages also set their own heading.", fields: [
       { kind: "text", key: "eyebrow", label: "Label", required: true },
       { kind: "text", key: "defaultTitle", label: "Heading when a page sets none", required: true },

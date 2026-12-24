@@ -5,7 +5,7 @@ import { parseWork, type WorkItem } from "./content-format";
 // The remodeling gallery ("Our work") on /services/remodeling.
 //
 // One JSON file per photo in content/work/, edited through the admin at
-// /admin. The component that renders it is components/RemodelingGallery.
+// /admin. The component that renders it is components/services/RemodelingPage.
 // Read at build time — the page is statically generated. The file format
 // lives in lib/content-format.ts, shared with the admin.
 //

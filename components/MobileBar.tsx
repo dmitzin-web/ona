@@ -17,7 +17,9 @@ export function MobileBar() {
   const pathname = usePathname() ?? "/";
   if (pathname.startsWith("/admin")) return null;
   const t = chrome.mobileBar;
-  const remodel = pathname.startsWith("/services/remodeling") || pathname.startsWith("/start-project");
+  // The project form is offered only from its own page: /api/start-project just
+  // logs what is sent and nobody is told, so remodeling pages use a text.
+  const remodel = pathname.startsWith("/start-project");
   const second = "flex h-14 flex-[35] items-center justify-center rounded-[4px] border-2 border-white/70 px-3 text-[16px] font-bold text-white";
 
   return (

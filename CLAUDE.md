@@ -266,7 +266,7 @@ Washington contractor rules and FTC substantiation. Each has bitten before.
   (Call fills, white type) #cc4a08, `coral-bright` #ff6a13 for marks on
   navy, radius 4 (overrides every `rounded-[2px]`). Headings are bold —
   thin light headings and mono labels read as an engineering office.
-- **Homepage = the rainy window** (`components/home/RainFilm.tsx`, owner's
+- **Homepage = the rainy window** (`components/film/Film.tsx`, owner's
   choice Dec 2026 after tidier layouts had "no soul"): our own kitchen seen
   at night through wet glass; the scroll tells the job in exactly three
   steps (`story` in new.json) while the rain stops and day comes. WebGL over
@@ -274,6 +274,15 @@ Washington contractor rules and FTC substantiation. Each has bitten before.
   this page are Young Serif (`app/font-serif.ts`); `lamp` (#ffb765, dark
   type) is the Call fill on navy and on the photo. The header lies clear over
   the film (`data-over`). No card grids or icon rows here.
+- **Mold and remodeling lead** (owner, Dec 2026): first in the menu, two big
+  doors on the homepage, and a page each (`components/services/MoldPage.tsx`,
+  `RemodelingPage.tsx`) instead of the service template. Same `Film`, other
+  scenes in `components/film/shaders.ts`: a wall by flashlight (DRAWN — we
+  have no mold photos, and the page says so) and our kitchen as a pencil
+  drawing that becomes the photo. Stills of them are in `public/art/`, kept
+  out of `public/photos`, which is only real finished work.
+- `/start-project` posts to an endpoint that only logs. Until it reaches
+  somebody, don't link new pages to it — use `tel:` / `sms:`.
 - Token names are from older palettes; read by role:
   `ivory` = ink, `charcoal` = ground (#fff), `charcoal-soft` = band,
   `teal`/`gold` = the accent (now orange), `coral` = Call, `brand` = the

@@ -2,61 +2,36 @@
 
 import Image from "next/image";
 import { useEffect, useRef } from "react";
-import css from "./RainFilm.module.css";
+import css from "./Film.module.css";
+import { SCENES, VERTEX, type Scene } from "./shaders";
 
-// The first screen of the homepage: our own kitchen seen from outside, at
-// night, through a wet window. Scrolling tells the job in order — stop the
-// damage, dry the house, build it back — while the rain stops, the glass
-// clears and it becomes day. The pointer (or a finger moved sideways) wipes
-// the glass. Drawn in WebGL over a plain <img>; without WebGL the photo
-// brightens with the scroll instead, and with reduced motion the words are
-// simply stacked over the photo. All words come from content/pages/new.json.
+// A picture the scroll plays: the first screen of the homepage, the mold page
+// and the remodeling page. It tells the job in order, one line at a time,
+// and the visitor can touch it — wipe the glass, move the torch, rub the
+// drawing. WebGL over a plain <img>; without WebGL the photo stays, and with
+// reduced motion the words are simply stacked over it. The words come from
+// the page's content file.
 
 type Act = { title: string; text: string };
 type Props = {
+  scene: Scene;
+  /** Dark type on a light picture (the drawing). */
+  light?: boolean;
+  /** Lie under the transparent header (homepage) instead of below it. */
+  underHeader?: boolean;
+  /** Where the interesting part of the picture is, wide and tall screens. */
+  focus?: [number, number];
   serif: string;
+  /** Shown at once, and for good where there is no WebGL: the scene's first frame. */
   photo: { src: string; alt: string };
+  /** The photograph the scene plays with, when that is not `photo` itself. */
+  source?: string;
   title: string;
   text: string;
   acts: Act[];
   wipe: [string, string];
   children: React.ReactNode; // the Call / Text buttons
 };
-
-const VS = `#version 300 es
-in vec2 p;out vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}`;
-
-const FS = `#version 300 es
-precision highp float;in vec2 v;out vec4 o;
-uniform sampler2D T,W;uniform vec2 R;uniform float t,rain,day,foc;
-float h1(float n){return fract(sin(n*127.1)*43758.5453);}
-vec2 h2(vec2 p){return fract(sin(vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3))))*43758.5453);}
-// beads that sit on the pane, swell and vanish
-float beads(vec2 u,float n,float amt){vec2 g=u*n,i=floor(g),r=h2(i);vec2 c=.25+.5*r;float life=fract(t*.05*(.4+r.x)+r.y);float s=(.10+.20*h1(r.x*91.+r.y))*smoothstep(0.,.15,life)*smoothstep(1.,.7,life);float d=length(fract(g)-c);return smoothstep(s,s*.25,d)*step(1.-amt,h1(i.x*7.3+i.y*3.1))*s*2.6;}
-// drops that run down, each lane with its own pace, leaving a cleared track
-vec2 runs(vec2 u,float n,float amt){float lane=floor(u.x*n),k=h1(lane+n);float y=u.y*n*.23+t*(.035+.07*k)+k*9.;float row=floor(y),q=h1(row*3.7+lane*1.9);float fx=fract(u.x*n)-.5,fy=fract(y);
- if(q>amt)return vec2(0.);float st=t*(.35+k*.5)+q*6.28;float py=.42+.24*sin(st+.7*sin(st*1.7));float px=(q/max(amt,.01)-.5)*.42+.07*sin(u.y*31.+k*7.)*sin(u.y*13.);
- vec2 d=vec2(fx-px,(fy-py)*4.35);float drop=smoothstep(.17,.03,length(d*vec2(1.,.82)));
- float up=fy-py;float tail=smoothstep(0.,.02,up)*smoothstep(.52,.05,up);float w=smoothstep(.10,.03,abs(fx-px));
- float by=fract(u.y*n*1.4);float bead=smoothstep(.09,.02,length(vec2(fx-px,(by-.5)*.7)))*tail*.55;
- return vec2(drop+bead,w*tail);}
-float H(vec2 u,out float tr){vec2 a=runs(u,9.,.62*rain),b=runs(u*1.7+3.3,11.,.5*rain);tr=max(a.y,b.y*.8);return max(max(a.x,b.x*.75),max(beads(u,34.,.75*rain),beads(u+.37,58.,.55*rain)*.7));}
-vec2 cover(vec2 u){float ia=1.5,a=R.x/R.y;vec2 s=a>ia?vec2(1.,ia/a):vec2(a/ia,1.);float z=.94-.03*sin(t*.05);s*=z;return vec2(foc*(1.-s.x),(1.-s.y)*.45)+u*s;}
-vec3 soft(vec2 c,float r){vec3 s=vec3(0.);for(int i=0;i<14;i++){float a=float(i)*2.39996,q=sqrt((float(i)+.5)/14.)*r;s+=textureLod(T,c+vec2(cos(a),sin(a)*1.5)*q,r*95.).rgb;}return s/14.;}
-vec3 grade(vec3 c,vec2 p){float l=dot(c,vec3(.3,.59,.11));
- vec2 a=(p-vec2(.826,.30))*vec2(1.5,1.),b=(p-vec2(.955,.225))*vec2(1.5,1.),d=(p-vec2(.10,.45))*vec2(1.1,1.7),e=(p-vec2(.52,.47))*vec2(1.5,1.);
- float f=1.+.015*sin(t*2.1);float g=.62*exp(-dot(a,a)*11.)+.62*exp(-dot(b,b)*11.)+.95*exp(-dot(d,d)*16.)+.20*exp(-dot(e,e)*9.);
- vec3 n=pow(c,vec3(1.25))*vec3(.115,.165,.27)+c*vec3(1.18,.74,.38)*g*f;
- n+=vec3(1.,.66,.28)*smoothstep(.86,1.,l)*smoothstep(.02,-.0,min(length(a)-.075,length(b)-.075))*.9;
- vec3 m=c*vec3(.99,.96,.92);return mix(n,m,day);}
-void main(){vec2 u=vec2(v.x*R.x/R.y,v.y);float wp=texture(W,vec2(v.x,1.-v.y)).r;
- float tr,x;float h=H(u,tr);vec2 e=vec2(.0022,0.);vec2 nrm=vec2(H(u+e.xy,x)-h,H(u+e.yx,x)-h)*(1.-wp*.95);
- vec2 s=vec2(v.x,1.-v.y);vec2 c=cover(s);vec2 off=vec2(nrm.x,-nrm.y)*.11;off=clamp(off,-.09,.09);
- float mist=rain*(1.-wp)*(1.-clamp(tr*1.1,0.,1.))*(1.-smoothstep(.05,.35,h));
- vec2 q=clamp(c+off,.002,.998);
- vec3 col=mist>.01?grade(soft(q,mist*.013),q):grade(textureLod(T,q,0.).rgb,q);
- col+=vec3(.045,.065,.095)*mist;col+=vec3(.55,.62,.7)*clamp(nrm.x*.35+nrm.y*.8,0.,1.)*.22*rain;
- float g=h2(gl_FragCoord.xy+fract(t)).x-.5;o=vec4(col+g*.018,1.);}`;
 
 const ss = (a: number, b: number, v: number) => {
   const x = Math.min(1, Math.max(0, (v - a) / (b - a)));
@@ -65,7 +40,8 @@ const ss = (a: number, b: number, v: number) => {
 // When each act is on screen, as [in from, in to, out from, out to].
 const WINDOWS = [[-1, -0.5, 0.13, 0.2], [0.24, 0.31, 0.42, 0.48], [0.52, 0.59, 0.69, 0.75], [0.79, 0.86, 2, 3]];
 
-export function RainFilm({ serif, photo, title, text, acts, wipe, children }: Props) {
+export function Film({ scene, light, underHeader, focus = [0.75, 0.93], serif, photo, source, title, text, acts, wipe, children }: Props) {
+  const [wide, tall] = focus;
   const film = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const glass = useRef<HTMLCanvasElement>(null);
@@ -104,7 +80,7 @@ export function RainFilm({ serif, photo, title, text, acts, wipe, children }: Pr
     if (!gl) return stop;
 
     const program = gl.createProgram()!;
-    for (const [type, src] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]] as const) {
+    for (const [type, src] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, SCENES[scene]]] as const) {
       const s = gl.createShader(type)!;
       gl.shaderSource(s, src);
       gl.compileShader(s);
@@ -119,7 +95,7 @@ export function RainFilm({ serif, photo, title, text, acts, wipe, children }: Pr
     gl.enableVertexAttribArray(p);
     gl.vertexAttribPointer(p, 2, gl.FLOAT, false, 0, 0);
     const u = (n: string) => gl.getUniformLocation(program, n);
-    const uni = { T: u("T"), W: u("W"), R: u("R"), t: u("t"), rain: u("rain"), day: u("day"), foc: u("foc") };
+    const uni = { T: u("T"), W: u("W"), R: u("R"), t: u("t"), s: u("s"), M: u("M"), foc: u("foc") };
     const texture = (unit: number, mip: boolean) => {
       gl.activeTexture(gl.TEXTURE0 + unit);
       gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
@@ -138,6 +114,8 @@ export function RainFilm({ serif, photo, title, text, acts, wipe, children }: Pr
     const mc = mask.getContext("2d")!;
     mc.fillRect(0, 0, 320, 200);
     let last: [number, number] | null = null;
+    let aim: [number, number] | null = null;
+    const torch: [number, number] = [wide, 0.4];
     st.addEventListener("pointermove", (e) => {
       const r = st.getBoundingClientRect();
       const at: [number, number] = [((e.clientX - r.left) / r.width) * 320, ((e.clientY - r.top) / r.height) * 200];
@@ -153,8 +131,9 @@ export function RainFilm({ serif, photo, title, text, acts, wipe, children }: Pr
         }
       }
       last = at;
+      aim = [(e.clientX - r.left) / r.width, 1 - (e.clientY - r.top) / r.height];
     }, on);
-    for (const ev of ["pointerleave", "pointerup", "pointercancel"] as const) st.addEventListener(ev, () => { last = null; }, on);
+    for (const ev of ["pointerleave", "pointerup", "pointercancel"] as const) st.addEventListener(ev, () => { last = null; if (ev !== "pointerup") aim = null; }, on);
 
     // Sharpness drops a step on a device that can't keep up.
     let scale = Math.min(devicePixelRatio || 1, 1.5);
@@ -162,11 +141,14 @@ export function RainFilm({ serif, photo, title, text, acts, wipe, children }: Pr
     const frame = (ms: number) => {
       raf = requestAnimationFrame(frame);
       if (prev && ms - prev < 200) slow = slow * 0.95 + (ms - prev) * 0.05;
+      const dt = prev ? Math.min(ms - prev, 1000) : 16;
       prev = ms;
       if (slow > 30 && scale > 0.6) { scale *= 0.75; slow = 0; }
       const w = Math.round(st.clientWidth * scale), h = Math.round(st.clientHeight * scale);
       if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); }
-      smooth += (progress - smooth) * 0.12;
+      // By elapsed time, so it feels the same at 60 and 120 frames a second.
+      const ease = 1 - Math.exp(-dt / 130);
+      smooth += (progress - smooth) * ease;
       if (++n % 3 === 0) { mc.fillStyle = "rgba(0,0,0,.012)"; mc.fillRect(0, 0, 320, 200); }
       gl.activeTexture(gl.TEXTURE1);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, mask);
@@ -174,19 +156,29 @@ export function RainFilm({ serif, photo, title, text, acts, wipe, children }: Pr
       gl.uniform1i(uni.W, 1);
       gl.uniform2f(uni.R, w, h);
       gl.uniform1f(uni.t, (ms / 1000) % 3600 + 40);
-      gl.uniform1f(uni.rain, 1 - ss(0.2, 0.62, smooth));
-      gl.uniform1f(uni.day, ss(0.5, 0.9, smooth));
-      gl.uniform1f(uni.foc, w < h ? 0.93 : 0.75);
+      // The torch follows the pointer; left alone it wanders by itself.
+      const idle = ms / 1000;
+      const rest: [number, number] = w < h
+        ? [0.5 + 0.22 * Math.sin(idle * 0.5), 0.6 + 0.09 * Math.sin(idle * 0.83)]
+        : [wide + 0.02 + 0.09 * Math.sin(idle * 0.5), 0.38 + 0.1 * Math.sin(idle * 0.83)];
+      const to = aim ?? rest;
+      torch[0] += (to[0] - torch[0]) * ease;
+      torch[1] += (to[1] - torch[1]) * ease;
+      gl.uniform2f(uni.M, torch[0], torch[1]);
+      gl.uniform1f(uni.s, smooth);
+      gl.uniform1f(uni.foc, w < h ? tall : wide);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       if (n === 1) cv.style.opacity = "1";
     };
     // A lost context (phones do this in the background) falls back to the photo.
     cv.addEventListener("webglcontextlost", () => { cancelAnimationFrame(raf); io?.disconnect(); cv.style.opacity = "0"; }, on);
 
-    img.decode().catch(() => {}).then(() => {
-      if (off.signal.aborted || !img.naturalWidth) return;
+    const picture = source ? new window.Image() : img;
+    if (source) picture.src = source;
+    picture.decode().catch(() => {}).then(() => {
+      if (off.signal.aborted || !picture.naturalWidth) return;
       gl.activeTexture(gl.TEXTURE0);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, picture);
       gl.generateMipmap(gl.TEXTURE_2D);
       io = new IntersectionObserver(([e]) => {
         if (e.isIntersecting === running) return;
@@ -198,10 +190,10 @@ export function RainFilm({ serif, photo, title, text, acts, wipe, children }: Pr
       io.observe(st);
     });
     return stop;
-  }, []);
+  }, [scene, wide, tall, source]);
 
   return (
-    <section ref={film} id="film" className={css.film}>
+    <section ref={film} id="film" className={`${css.film} ${underHeader ? css.under : css.below} ${light ? css.light : ""}`} style={{ "--wide": wide, "--tall": tall } as React.CSSProperties}>
       <div ref={stage} className={css.stage}>
         <Image ref={still} src={photo.src} alt={photo.alt} fill priority sizes="(max-aspect-ratio: 3/2) 150vh, 100vw" className={css.still} />
         <canvas ref={glass} aria-hidden="true" className={css.glass} />

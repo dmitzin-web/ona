@@ -33,7 +33,7 @@ type NavItem = { href: string; label: string; mobileOnly?: boolean; sub?: { href
 
 // What sits under "Restoration": the four emergency services, named as
 // on their own pages (content/services.json).
-const RESTORE_SUB = ["water-damage", "fire-damage", "mold-removal", "storm-damage"]
+const serviceLinks = (...slugs: string[]) => slugs
   .map((slug) => services.find((x) => x.slug === slug))
   .filter((x): x is NonNullable<typeof x> => Boolean(x))
   .map((x) => ({ href: `/services/${x.slug}`, label: x.shortName }));
@@ -53,9 +53,11 @@ const nav: NavItem[] = [
   // Owner's call (Dec 2026, replacing November's two-item bar): the bar
   // names the problems people actually have — water, fire, mold, storm —
   // then the rebuild and who we are. Names come from Services (shortName).
+  // Mold and remodeling lead: they are what the owner wants to be known for.
   // The drawer on phones keeps "Restoration" (all services) and Contact.
-  ...RESTORE_SUB,
+  ...serviceLinks("mold-removal"),
   { href: "/services/remodeling", label: t.nav.remodeling },
+  ...serviceLinks("water-damage", "fire-damage", "storm-damage"),
   { href: "/about", label: t.nav.about },
   { href: "/services", label: t.nav.restoration, mobileOnly: true },
   { href: "/contact", label: t.nav.contact, mobileOnly: true },
@@ -74,7 +76,7 @@ export function Header() {
   const pathname = usePathname() ?? "/";
   const mobileMenuRef = useRef<HTMLDetailsElement>(null);
 
-  // On the homepage the bar lies clear over the night photo (RainFilm) and
+  // On the homepage the bar lies clear over the night photo (Film) and
   // turns white once that has scrolled away. Starts true on "/" so server
   // and browser render the same thing.
   const [overFilm, setOverFilm] = useState(pathname === "/");
@@ -117,9 +119,8 @@ export function Header() {
   // go looking.
   // Everywhere else the header is the same white bar.
   const over = pathname === "/" && overFilm;
-  const isRemodel =
-    pathname.startsWith("/services/remodeling") ||
-    pathname.startsWith("/start-project");
+  // Not on /services/remodeling: the form behind it only logs what is sent.
+  const isRemodel = pathname.startsWith("/start-project");
 
   // The content admin at /admin has its own header; the site's would sit
   // on top of it. Returned here, after every hook, so the hook order is

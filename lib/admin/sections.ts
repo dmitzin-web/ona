@@ -12,6 +12,7 @@ import { MISC } from "./pages/misc";
 import { SPOKANE_FIRE } from "./pages/spokane-fire";
 import { SERVICE_PAGE } from "./pages/service-page";
 import { MOLD_SECTIONS } from "./pages/mold-sections";
+import { REMODELING_PAGE } from "./pages/remodeling-page";
 import { AREA_PAGE } from "./pages/area-page";
 import { SERVICE_AREA_PAGE } from "./pages/service-area-page";
 import { CHROME } from "./pages/chrome";
@@ -74,6 +75,7 @@ export const SECTIONS: SectionDef[] = [
   SPOKANE_FIRE,
   SERVICE_PAGE,
   MOLD_SECTIONS,
+  REMODELING_PAGE,
   AREA_PAGE,
   SERVICE_AREA_PAGE,
   CHROME,

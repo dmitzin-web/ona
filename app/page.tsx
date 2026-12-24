@@ -6,14 +6,14 @@ import { site } from "@/lib/site";
 import { workItems } from "@/lib/work";
 import { areaProfiles } from "@/lib/areas";
 import { JsonLd } from "@/components/JsonLd";
-import { RainFilm } from "@/components/home/RainFilm";
+import { Film } from "@/components/film/Film";
 import { faqJsonLd } from "@/lib/jsonld";
 import { fillPlaceholdersDeep } from "@/lib/placeholders";
 import { youngSerif } from "@/app/font-serif";
 import content from "@/content/pages/new.json";
 
 // The homepage, December 2026. One image carries it: a rainy night outside,
-// a warm kitchen inside (components/home/RainFilm.tsx). The scroll tells the
+// a warm kitchen inside (components/film/Film.tsx). The scroll tells the
 // job, the rain stops, and the rest of the page is daylight and few words:
 // what to do before we arrive, our rooms, insurance, towns, questions, and
 // the kitchen again. The owner chose this one after several layouts that
@@ -62,7 +62,9 @@ function Ways() {
 export default function HomePage() {
   return (
     <div data-page="home" className="bg-charcoal-soft">
-      <RainFilm
+      <Film
+        scene="rain"
+        underHeader
         serif={youngSerif.className}
         photo={{ src: WINDOW.image, alt: WINDOW.imageAlt }}
         title={t.hero.title}
@@ -71,7 +73,7 @@ export default function HomePage() {
         wipe={[t.hero.wipe1, t.hero.wipe2]}
       >
         <Ways />
-      </RainFilm>
+      </Film>
 
       {/* ── what to do while you wait ── */}
       <section className={`${wrap} grid gap-10 py-24 lg:grid-cols-[5fr_7fr] lg:gap-[6vw] lg:py-36`}>
@@ -84,6 +86,26 @@ export default function HomePage() {
             </li>
           ))}
         </ol>
+      </section>
+
+      {/* ── mold and remodeling, the two things we lead with ── */}
+      <section className="grid gap-y-16 pb-20 lg:grid-cols-2 lg:pb-32">
+        {[
+          { href: "/services/mold-removal", image: "/art/mold-wall-open.webp", d: t.doors.mold, className: "lg:pr-3" },
+          { href: "/services/remodeling", image: "/art/kitchen-drawing.webp", d: t.doors.remodel, className: "lg:pl-3 lg:pt-28" },
+        ].map((x) => (
+          <Link key={x.href} href={x.href} className={`group block ${x.className}`}>
+            <span className="relative block aspect-[4/3] overflow-hidden">
+              {/* Drawings of what the text beside them says. */}
+              <Image src={x.image} alt="" fill sizes="(min-width:1024px) 60vw, 115vw" className="object-cover" />
+            </span>
+            <span className="block px-[5vw] pt-7">
+              <span role="heading" aria-level={2} className={`${serif} block text-[clamp(40px,5vw,74px)] leading-none`}>{x.d.title}</span>
+              <span className="mt-4 block max-w-[40ch] text-[19px] leading-[1.5] text-warm-gray">{x.d.text}</span>
+              <span className="mt-4 inline-block text-[18px] font-bold underline underline-offset-[6px] group-hover:text-teal">{x.d.link}</span>
+            </span>
+          </Link>
+        ))}
       </section>
 
       {/* ── our rooms ── */}
@@ -103,7 +125,6 @@ export default function HomePage() {
           </Link>
         </div>
         <div className="max-w-[60vw] px-[5vw] pt-12 text-[18px] max-lg:max-w-none">
-          <p className="text-warm-gray">{t.rooms.remodel}</p>
           <Link href="/services/remodeling" className="mt-2 inline-block font-bold underline underline-offset-[6px] hover:text-teal">{t.rooms.link}</Link>
         </div>
       </section>

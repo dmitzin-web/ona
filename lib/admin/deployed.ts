@@ -11,6 +11,7 @@ import pages_contact from "@/content/pages/contact.json";
 import pages_home from "@/content/pages/home.json";
 import pages_misc from "@/content/pages/misc.json";
 import pages_mold_sections from "@/content/pages/mold-sections.json";
+import pages_remodeling_page from "@/content/pages/remodeling-page.json";
 import pages_post_page from "@/content/pages/post-page.json";
 import pages_quote from "@/content/pages/quote.json";
 import pages_service_area_page from "@/content/pages/service-area-page.json";
@@ -44,6 +45,7 @@ export const DEPLOYED: Record<string, unknown> = {
   "content/pages/home.json": pages_home,
   "content/pages/misc.json": pages_misc,
   "content/pages/mold-sections.json": pages_mold_sections,
+  "content/pages/remodeling-page.json": pages_remodeling_page,
   "content/pages/post-page.json": pages_post_page,
   "content/pages/quote.json": pages_quote,
   "content/pages/service-area-page.json": pages_service_area_page,

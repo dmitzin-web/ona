@@ -255,9 +255,9 @@ export function sitePages(values: Content, opts: { siteName: string; siteUrl: st
       serviceShort: str(s.shortName),
       serviceShortLower: str(s.shortName).toLowerCase(),
     };
-    // Mold is a business line of its own and replaces the shared hero with
-    // its own block (components/services/MoldSections.tsx).
-    const mold = str(s.slug) === "mold-removal";
+    // Mold and remodeling have pages of their own (components/services/
+    // MoldPage.tsx, RemodelingPage.tsx) with their own headline.
+    const page = ({ "mold-removal": "mold-sections", remodeling: "remodeling-page" } as Record<string, string>)[str(s.slug)];
     out.push(
       make({
         path: `/services/${str(s.slug)}`,
@@ -265,19 +265,19 @@ export function sitePages(values: Content, opts: { siteName: string; siteUrl: st
         group: "Services",
         title: fillWith(str(s.title), company),
         description: fillWith(str(s.description), company),
-        heading: mold
-          ? line(text("mold-sections", ["hero", "titleLead"]), text("mold-sections", ["hero", "titleRest"]))
+        heading: page
+          ? text(page, ["hero", "title"])
           : line(text("service-page", ["hero", "title"], vars), text("service-page", ["hero", "titleSub"], vars)),
         titleAt: { sectionId: "services", path: [i, "title"] },
         descriptionAt: { sectionId: "services", path: [i, "description"] },
-        headingAt: mold
-          ? { sectionId: "mold-sections", path: ["hero", "titleLead"] }
+        headingAt: page
+          ? { sectionId: page, path: ["hero", "title"] }
           : { sectionId: "service-page", path: ["hero", "title"] },
         template: { id: "service-page", label: "Service page template", siblings: services.length },
-        own: [{ sectionId: "services", index: i }],
+        own: [{ sectionId: "services", index: i }, ...(page ? [{ sectionId: page }] : [])],
         all: [
           { sectionId: "services", index: i },
-          { sectionId: mold ? "mold-sections" : "service-page" },
+          { sectionId: page ?? "service-page" },
         ],
         ownAt: { sectionId: "services", path: [i, "intro"] },
         faqs: Array.isArray(s.faqs) ? s.faqs.length : 0,

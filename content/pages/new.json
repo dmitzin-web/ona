@@ -47,10 +47,21 @@
       }
     ]
   },
+  "doors": {
+    "mold": {
+      "title": "Mold",
+      "text": "A small spot usually has a wet wall behind it. We find the water, clear out the mold and close the wall.",
+      "link": "Look behind the wall"
+    },
+    "remodel": {
+      "title": "Remodeling",
+      "text": "Kitchens and bathrooms, even when nothing is broken. Drawn first, priced in writing, then built.",
+      "link": "Watch a drawing become a kitchen"
+    }
+  },
   "rooms": {
     "title": "We built these rooms. There isn't a stock photo on this page.",
-    "link": "See more rooms we've built",
-    "remodel": "We also remodel kitchens and bathrooms when nothing is broken."
+    "link": "See more rooms we've built"
   },
   "insurance": {
     "title": "The insurance part is a lot of paper. We do our half of it.",

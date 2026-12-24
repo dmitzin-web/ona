@@ -12,6 +12,7 @@ export const PREVIEW_PATHS: Record<string, string> = {
   "spokane-fire": "/services/fire-damage/spokane-wa",
   "service-page": "/services/water-damage",
   "mold-sections": "/services/mold-removal",
+  "remodeling-page": "/services/remodeling",
   "area-page": "/areas/vancouver-wa",
   "service-area-page": "/services/water-damage/vancouver-wa",
   chrome: "/",

@@ -1,67 +1,95 @@
 {
   "hero": {
-    "eyebrow": "Mold Remediation · IICRC S520",
-    "titleLead": "Mold done right",
-    "titleRest": "the first time.",
-    "ctaCall": "Call {phone}",
-    "ctaEmail": "Email a photo",
-    "credibility": [
-      "IICRC S520 method",
-      "Containment + HEPA negative air",
-      "Independent clearance testing",
-      "Insurance billed direct"
-    ]
+    "title": "The mold you can see is the small part.",
+    "text": "Mold remediation in Vancouver, WA and the Portland area. We find the water that feeds it, take out what it ruined, and put your wall back.",
+    "photo": "Text us a photo",
+    "smsBody": "Hi Ona, here's a photo of the mold:",
+    "hint1": "Here's a flashlight.",
+    "hint2": "We drew this wall. Look around.",
+    "imageAlt": "Drawing of a wall at night with a small patch of mold in the light of a flashlight"
   },
-  "why": {
-    "eyebrow": "Why most mold jobs fail",
-    "title": "Mold is a moisture problem wearing a cleaning problem's disguise.",
-    "paragraphs": [
-      "Most \"mold removal\" is cosmetic — someone wipes the surface, sprays bleach, and leaves. The colony living inside the drywall and framing survives. The water that grew it is still there. Within weeks it's back, usually worse, and now harder to put on an insurance claim.",
-      "We work the problem in the right order: find and stop the moisture, contain the area so spores don't spread, remove what can't be saved, treat what can, and verify the air is clear before anything goes back. That's the difference between mold that's gone and mold that's hiding."
-    ]
-  },
-  "method": {
-    "eyebrow": "The Ona method",
-    "title": "Six steps, to the S520 standard."
-  },
-  "whyOna": {
-    "eyebrow": "Why Ona for mold",
-    "title": "What separates a real remediation from a wipe-down.",
-    "items": [
+  "story": [
+    {
+      "title": "The rest is behind it.",
+      "text": "Mold grows where the water is: a slow pipe, a roof leak, a cold corner that sweats. We open the wall where the meter says it's wet."
+    },
+    {
+      "title": "We fix the water first.",
+      "text": "The room gets sealed off with plastic, and filtered air pulls the dust out instead of through the house. Ruined drywall goes out in bags. The framing gets cleaned and dried."
+    },
+    {
+      "title": "Then we close it up.",
+      "text": "Insulation, drywall, paint. When the light comes in, it should just be a wall again."
+    }
+  ],
+  "look": {
+    "title": "Where to point your own flashlight",
+    "text": "If a room smells musty and you can't see why, check these first.",
+    "places": [
       {
-        "title": "We chase the moisture first",
-        "body": "We don't touch the growth until we've found what's feeding it — roof leak, supply line, foundation seepage, condensation. Fix the water, and the mold has nowhere to come back to. Skip that step and it returns in weeks."
+        "where": "Under the kitchen sink",
+        "what": "Pull everything out and look at the back panel, low, around the pipes."
       },
       {
-        "title": "Sealed containment, negative air",
-        "body": "Poly barriers and negative-pressure HEPA scrubbers keep spores inside the work zone. The rest of your home stays clean while we cut, bag, and haul — not coated in what we just disturbed."
+        "where": "Behind the toilet",
+        "what": "Press the floor beside the base with your foot. If it gives, water has been there a while."
       },
       {
-        "title": "We don't grade our own homework",
-        "body": "On larger losses we bring in an independent Indoor Environmental Professional to test before and after. The clearance that says it's safe comes from a third party, not from us."
+        "where": "Window corners",
+        "what": "Lower corners, in winter. Wet glass in the morning drips there every day."
       },
       {
-        "title": "Built to the S520 standard",
-        "body": "Assessment, containment, removal, and verification all follow the published IICRC S520 standard for mold remediation — the same reference your adjuster works from."
+        "where": "A closet on an outside wall",
+        "what": "Move the boxes. No heat and no air behind them, so the corner stays damp."
       },
       {
-        "title": "Documentation an adjuster can audit",
-        "body": "Moisture maps, daily photos, and an Xactimate-formatted scope on every job. We bill the carrier directly where the loss is covered, so you're not fronting the cost."
+        "where": "Behind the washer",
+        "what": "Feel the hoses and the wall around the box they come out of."
       },
       {
-        "title": "One crew through the rebuild",
-        "body": "The team that removes the contaminated drywall puts it back. One contract, one point of contact, one clean finish — no handoff to a stranger halfway through."
+        "where": "The crawlspace",
+        "what": "Look for bare dirt, standing water and dark patches on the joists. Don't go in if there's water near wiring."
       }
     ]
   },
-  "health": {
-    "eyebrow": "Health & insurance",
-    "lead": "If someone in the house has asthma, allergies, or a compromised immune system, mold isn't cosmetic — get it scoped.",
-    "body": "We handle the insurance side: we document the cause, photograph every step, and bill the carrier directly where the loss is covered. You deal with one team and your deductible — not a fight over what happened."
+  "diy": {
+    "title": "You might not need us",
+    "before": "If the patch is smaller than about 3 by 3 feet and you know what got wet, you can usually clean it yourself.",
+    "link": "The EPA explains how.",
+    "after": "Fix the leak, scrub hard surfaces with soap and water, and dry them all the way.",
+    "callTitle": "Call us when",
+    "call": [
+      "it's bigger than that, or it came back",
+      "you smell it and can't find it",
+      "it's drywall, insulation or carpet that's wet, not tile",
+      "the water was sewage or a flood",
+      "someone at home has asthma, allergies or a weak immune system"
+    ]
   },
-  "signs": {
-    "eyebrow": "Warning signs",
-    "title": "When to call.",
-    "body": "Mold doubles fast in Pacific Northwest humidity. The earlier we scope it, the smaller the job. If any of these apply, call."
+  "steps": {
+    "title": "What we do, in order",
+    "text": "We work to IICRC S520, the industry's standard for mold remediation. Our technicians are IICRC-certified."
+  },
+  "test": {
+    "title": "We don't grade our own homework.",
+    "text": "On bigger jobs an independent inspector tests the air before we start and again when we say we're done. The plastic stays up until that test passes. You get the report, not just our word."
+  },
+  "insurance": {
+    "title": "Will insurance pay for it?",
+    "text": "It depends on what caused the mold. If it came from a sudden leak your policy covers, often yes, up to a limit. If it grew slowly over the years, usually not. We photograph and write down the cause either way, so your insurer has something to read."
+  },
+  "faqTitle": "Questions about mold",
+  "towns": {
+    "before": "We do mold remediation in",
+    "other": "Somewhere else nearby? Ask."
+  },
+  "next": {
+    "title": "The wall is open anyway.",
+    "text": "If you've been wanting to change that bathroom or kitchen, tell us before we close it. We build those too.",
+    "link": "See the rooms we've built"
+  },
+  "final": {
+    "title": "Send us a picture of the spot.",
+    "text": "We'll tell you what we see and whether it's worth a visit."
   }
 }
